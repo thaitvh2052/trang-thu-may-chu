@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý tài khoản</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f4f6fb;margin:0;padding:14px;color:#16233c}
+.card{max-width:430px;margin:4vh auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 24px rgba(0,0,0,.08);transition:max-width .25s}
+body.wide .card{max-width:1180px;margin-top:2vh}
+h1{font-size:20px;text-align:center;margin:0 0 14px}
+.tabs{display:flex;background:#eef1f7;border-radius:12px;padding:4px;margin-bottom:14px;max-width:430px;margin-left:auto;margin-right:auto}
+.tabs button{flex:1;padding:9px;border:0;border-radius:9px;background:none;font-size:15px;font-weight:700;color:#5a6a86;cursor:pointer}
+.tabs button.on{background:#fff;color:#e4002b;box-shadow:0 1px 6px rgba(0,0,0,.1)}
+input,select{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ccd5e4;border-radius:11px;font-size:16px;background:#fff}
+input:focus,select:focus{outline:2px solid #e4002b33;border-color:#e4002b}
+.pwwrap{position:relative}.pwwrap input{padding-right:46px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-60%);border:0;background:none;font-size:18px;cursor:pointer;padding:6px;line-height:1}
+.go{display:block;width:100%;padding:13px;border:0;border-radius:11px;background:#e4002b;color:#fff;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.go:active{opacity:.85}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;display:none;font-size:14px;text-align:center;word-break:break-word}
+.ok{background:#e6f7ec;color:#116b33}.err{background:#fde8ec;color:#9c0c26}
+.hide{display:none}
+#openPage{margin-top:10px}
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #d7deeb;border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:1170px;font-size:14px}
+th,td{border:1px solid #e1e7f0;padding:0;text-align:left;vertical-align:middle}
+th{background:#eef1f7;color:#33415e;padding:9px 10px;font-size:13px;white-space:nowrap}
+td input,td select{border:0;border-radius:0;margin:0;padding:10px;font-size:14px;background:transparent;min-width:0}
+td input:focus,td select:focus{outline:none;background:#fff5f7;box-shadow:inset 0 0 0 2px #e4002b}
+td .pwwrap input{padding-right:38px}
+td .eye{transform:translateY(-50%)}
+tr.newrow td{background:#fffdf2}
+tr.dirty td{background:#fff8e6}
+.badge{display:inline-block;margin:6px 10px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.on{background:#e6f7ec;color:#116b33}.badge.over{background:#fde8ec;color:#9c0c26}.badge.new{background:#fff3cd;color:#8a6d00}.badge.free{background:#116b33;color:#fff}
+td.freecell{text-align:center}td.freecell input{width:24px;height:24px;margin:8px 0;accent-color:#116b33;cursor:pointer}
+td input:disabled{background:#eef1f7;color:#8a97ad}.days button:disabled{opacity:.45;cursor:not-allowed}
+.exptext{display:block;padding:10px;font-weight:700;color:#116b33;white-space:nowrap}
+.acts{display:flex;gap:5px;padding:6px;white-space:nowrap}
+.acts button{padding:7px 10px;border:0;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
+.save{background:#e4002b;color:#fff}.del{background:#fde8ec;color:#9c0c26}
+.days{display:flex;align-items:stretch}
+.days button{width:34px;border:0;background:#eef1f7;font-size:17px;font-weight:700;cursor:pointer;color:#33415e}
+.days button:active{background:#e4002b;color:#fff}
+.days input{text-align:center;padding-left:2px;padding-right:2px}
+.btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.addrow{flex:1;min-width:160px;padding:11px;border:1.5px dashed #b9c4d8;border-radius:11px;background:#fbfcfe;color:#33415e;font-size:15px;font-weight:700;cursor:pointer}
+.exportbtn{padding:11px 18px;border:0;border-radius:11px;background:#116b33;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.exportbtn:active{opacity:.85}
+.hint{font-size:13px;color:#5a6a86;margin:8px 2px 0;text-align:center}
+.guide{background:#eef4ff;border:1px solid #cfdefc;border-radius:11px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;line-height:1.55;color:#24365c}
+.guide b{color:#16233c}
+.subbtn{display:block;width:100%;margin-top:10px;padding:11px;border:1.5px dashed #b9c4d8;border-radius:11px;background:#fbfcfe;color:#33415e;font-size:15px;font-weight:700;cursor:pointer}
+.pwbox{margin-top:10px;padding:12px;border:1px solid #d7deeb;border-radius:11px;background:#fbfcfe}
+.pwbox h2{font-size:15px;margin:0 0 10px}
+.pwbox input:disabled{background:#eef1f7;color:#8a97ad}
+.go:disabled{background:#c9d2e0;cursor:not-allowed}
+</style></head><body>
+<div class="card">
+<h1>Quản lý tài khoản</h1>
+<div class="tabs">
+<button id="t1" class="on" onclick="tab(1)">Đăng nhập</button>
+<button id="t2" onclick="tab(2)">Admin</button>
+</div>
+
+<div id="v1">
+<input id="u" placeholder="Tên user" autocomplete="username">
+<div class="pwwrap"><input id="p" type="password" placeholder="Mật khẩu" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
+<button class="go" onclick="login()">Đăng nhập</button>
+<div id="m" class="msg"></div>
+<a id="openPage" class="go hide" target="_blank" rel="noopener">Mở trang của bạn</a>
+<button class="subbtn" type="button" onclick="$('uchange').classList.toggle('hide');$('cu').value=$('u').value">Đổi mật khẩu</button>
+<div id="uchange" class="pwbox hide">
+<h2>Đổi mật khẩu</h2>
+<input id="cu" placeholder="Tên user" autocomplete="username">
+<div class="pwwrap"><input id="cold" type="password" placeholder="Mật khẩu cũ" autocomplete="current-password" oninput="lockNew('u')"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
+<button class="go" type="button" onclick="verifyOld('u')">Kiểm tra mật khẩu cũ</button>
+<div class="pwwrap" style="margin-top:10px"><input id="cnew" type="password" placeholder="Mật khẩu mới" autocomplete="new-password" disabled><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
+<div class="pwwrap"><input id="cnew2" type="password" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" disabled onkeydown="if(event.key==='Enter')changePw('u')"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
+<button id="cgo" class="go" type="button" onclick="changePw('u')" disabled>Đổi mật khẩu</button>
+<div id="cm" class="msg"></div>
+</div>
+</div>
+
+<div id="v2" class="hide">
+<div id="alogin">
+<input id="au" value="admin" placeholder="Tài khoản admin">
+<div class="pwwrap"><input id="ap" type="password" placeholder="Mật khẩu admin" onkeydown="if(event.key==='Enter')adminLogin()"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
+<button class="go" onclick="adminLogin()">Vào admin</button>
+</div>
+<div id="am" class="msg"></div>
+<div id="panel" class="hide">
+<div class="guide"><b>Hạn dùng bản quyền từng trang bán hàng:</b> khách mở trang xem và mua bình thường, không cần password. Tích <b>Miễn phí</b> là trang dùng không hết hạn. Bỏ tích, gõ <b>số ngày</b> rồi bấm <b>Lưu</b>: hết ngày đó trang tự hiện thông báo "Trang web đã hết hạn dùng", khách không xem được nữa. Chưa đặt hạn thì trang đang mở bình thường.</div>
+<div class="gridwrap" style="margin-bottom:14px"><table style="min-width:860px">
+<thead><tr>
+<th style="width:86px">Miễn phí</th>
+<th>Trang web bán hàng</th>
+<th style="width:130px">Số ngày</th>
+<th style="width:190px">Ngày hết hạn</th>
+<th style="width:150px">Trạng thái</th>
+<th style="width:110px">Thao tác</th>
+</tr></thead>
+<tbody id="pagerows"></tbody>
+</table></div>
+<div class="guide"><b>Cách cấp tài khoản:</b> ở hàng mới, gõ <b>tên user</b> (mỗi người một tên riêng, trùng tên người khác máy chủ không cho lưu) → gõ <b>password</b> (bấm con mắt để xem) → gõ <b>số điện thoại</b> để liên lạc → <b>chọn trang web</b> được cấp → gõ <b>số ngày</b> dùng (0 ngày là hết hạn ngay) → bấm <b>Lưu</b>. Giao tên user + password cho người đó đăng nhập. Muốn <b>gia hạn</b>: tăng số ngày ở hàng của họ rồi bấm Lưu. Tích ô <b>Miễn phí</b> ở đầu hàng rồi bấm Lưu: tài khoản đó dùng miễn phí, không hết hạn luôn; bỏ tích rồi Lưu thì tính hạn theo số ngày như thường.</div>
+<div class="gridwrap"><table>
+<thead><tr>
+<th style="width:86px">Miễn phí</th>
+<th style="width:140px">User</th>
+<th style="width:160px">Password</th>
+<th style="width:140px">Số điện thoại</th>
+<th style="width:210px">Trang web được cấp</th>
+<th style="width:130px">Số ngày</th>
+<th style="width:190px">Ngày hết hạn</th>
+<th style="width:105px">Trạng thái</th>
+<th style="width:150px">Thao tác</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="btnrow">
+<button class="addrow" onclick="addBlank()">+ Thêm hàng</button>
+<button class="exportbtn" onclick="exportTxt()">⬇ Xuất file TXT</button>
+</div>
+<p class="hint">Nhập trực tiếp vào lưới rồi bấm Lưu. Tích ô Miễn phí ở đầu hàng là dùng miễn phí không hết hạn. Password để trống là giữ mật khẩu cũ. Số ngày: bấm − / + hoặc gõ số ngày, ngày hết hạn tự đổi theo. Nút Xuất file TXT tải danh sách tài khoản đã lưu (không có password, vì máy chủ chỉ lưu bản băm).</p>
+<div class="pwbox" style="max-width:430px">
+<h2>Đổi mật khẩu admin</h2>
+<div class="pwwrap"><input id="acold" type="password" placeholder="Mật khẩu cũ" autocomplete="current-password" oninput="lockNew('a')"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
+<button class="go" type="button" onclick="verifyOld('a')">Kiểm tra mật khẩu cũ</button>
+<div class="pwwrap" style="margin-top:10px"><input id="acnew" type="password" placeholder="Mật khẩu mới" autocomplete="new-password" disabled><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
+<div class="pwwrap"><input id="acnew2" type="password" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" disabled onkeydown="if(event.key==='Enter')changePw('a')"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
+<button id="acgo" class="go" type="button" onclick="changePw('a')" disabled>Đổi mật khẩu admin</button>
+<div id="acm" class="msg"></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+let token='',accounts=[],blank=1;
+const PAGES=[
+ ['Kim Thu VinaPhone','https://kim-thu-vinaphone-chauthanh.vercel.app'],
+ ['VNPT VinaPhone Bình','https://vnpt-vinaphone-binh.vercel.app'],
+ ['VNPT Lê Thanh Thảo','https://vnpt-le-thanh-thao.vercel.app'],
+ ['Lý Thu Thảo VinaPhone','https://ly-thu-thao-vinaphone.vercel.app'],
+ ['Nguyễn Ngọc Thảo Viettel','https://nguyen-ngoc-thao-viettel.vercel.app'],
+ ['Chợ Tết cùng Hạnh','https://cho-tet-cung-hanh-bay.vercel.app'],
+ ['Thế Giới Tuổi Thơ','https://the-gioi-tuoi-tho.vercel.app'],
+ ['Bảo Việt Thu Thảo','https://bao-viet-thu-thao.vercel.app']
+];
+const SALE_PAGES=[
+ ['Kim Thu VinaPhone','https://kim-thu-vinaphone-chauthanh.vercel.app'],
+ ['VNPT VinaPhone Bình','https://vnpt-vinaphone-binh.vercel.app'],
+ ['VNPT Lê Thanh Thảo','https://vnpt-le-thanh-thao.vercel.app'],
+ ['Lý Thu Thảo VinaPhone','https://ly-thu-thao-vinaphone.vercel.app'],
+ ['Nguyễn Ngọc Thảo Viettel','https://nguyen-ngoc-thao-viettel.vercel.app'],
+ ['Bảo Việt Thu Thảo','https://bao-viet-thu-thao.vercel.app']
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toggleEye(btn){const i=btn.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';i.focus()}
+function tab(n){$('v1').classList.toggle('hide',n!==1);$('v2').classList.toggle('hide',n!==2);
+ $('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);
+ document.body.classList.toggle('wide',n===2&&!!token)}
+function show(id,text,ok){const e=$(id);e.textContent=text;e.className='msg '+(ok?'ok':'err');e.style.display='block'}
+async function call(body){const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return[r.ok,await r.json()]}
+const fmt=d=>new Date(d).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const localVal=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
+const daysLeft=d=>Math.max(0,Math.ceil((new Date(d).getTime()-Date.now())/864e5));
+async function login(){$('openPage').classList.add('hide');
+ const[ok,d]=await call({action:'login',user:$('u').value,password:$('p').value});
+ if(ok){const han=d.free?'dùng miễn phí · không hết hạn':'dùng đến '+fmt(d.expiresAt);
+  show('m','Vào được rồi · '+han,true);
+  if(d.pageUrl){$('openPage').href=d.pageUrl;$('openPage').textContent='Mở trang của bạn';$('openPage').classList.remove('hide')}
+  else show('m','Vào được rồi · '+han+' · chưa có trang được cấp, báo admin bổ sung',true)}
+ else show('m',d.error+(d.expiresAt?' · hết hạn '+fmt(d.expiresAt):''),false)}
+async function adminLogin(){const[ok,d]=await call({action:'admin_login',user:$('au').value,password:$('ap').value});
+ if(ok){token=d.token;$('alogin').classList.add('hide');$('panel').classList.remove('hide');$('am').style.display='none';document.body.classList.add('wide');loadList();loadPages()}
+ else show('am',d.error,false)}
+const pwIds={u:['cu','cold','cnew','cnew2','cgo','cm'],a:[null,'acold','acnew','acnew2','acgo','acm']};
+function lockNew(w){const[,o,n,n2,g]=pwIds[w];$(n).disabled=true;$(n2).disabled=true;$(g).disabled=true}
+async function verifyOld(w){const[u,o,n,n2,g,m]=pwIds[w];
+ if(w==='u'&&!$(u).value.trim())return show(m,'Nhập tên user trước.',false);
+ if(!$(o).value)return show(m,'Nhập mật khẩu cũ trước.',false);
+ const body=w==='u'?{action:'verify_old_password',user:$(u).value.trim(),oldPassword:$(o).value}
+  :{action:'verify_admin_old_password',token,oldPassword:$(o).value};
+ const[ok,d]=await call(body);
+ $(n).disabled=!ok;$(n2).disabled=!ok;$(g).disabled=!ok;
+ show(m,ok?d.message:d.error,ok);if(ok)$(n).focus()}
+async function changePw(w){const[u,o,n,n2,g,m]=pwIds[w];
+ if(!$(n).value)return show(m,'Nhập mật khẩu mới trước.',false);
+ if($(n).value!==$(n2).value)return show(m,'Mật khẩu mới nhập lại chưa khớp.',false);
+ const body=w==='u'?{action:'change_password',user:$(u).value.trim(),oldPassword:$(o).value,newPassword:$(n).value}
+  :{action:'change_admin_password',token,oldPassword:$(o).value,newPassword:$(n).value};
+ const[ok,d]=await call(body);show(m,ok?d.message:d.error,ok);
+ if(ok){$(o).value='';$(n).value='';$(n2).value='';lockNew(w);
+  if(w==='u')$('p').value='';else $('ap').value=''}}
+function pageOptions(cur){
+ const known=PAGES.some(p=>p[1]===cur);
+ return '<option value="">— Chọn trang web —</option>'+
+  PAGES.map(p=>'<option value="'+esc(p[1])+'"'+(p[1]===cur?' selected':'')+'>'+esc(p[0])+'</option>').join('')+
+  (cur&&!known?'<option value="" selected>Trang cũ chưa đúng danh sách, chọn lại</option>':'')}
+/* Trang đã chọn ở hàng khác thì ẩn khỏi danh sách sổ xuống của hàng này,
+   tránh cấp trùng một trang cho hai tài khoản. */
+function refreshPageOptions(){
+ const selects=[...document.querySelectorAll('#rows .f-link')];
+ selects.forEach(sel=>{
+  const mine=sel.value;
+  const taken=new Set(selects.filter(x=>x!==sel).map(x=>x.value).filter(Boolean));
+  const avail=PAGES.filter(pg=>pg[1]===mine||!taken.has(pg[1]));
+  sel.innerHTML='<option value="">— Chọn trang web —</option>'+
+   avail.map(pg=>'<option value="'+esc(pg[1])+'"'+(pg[1]===mine?' selected':'')+'>'+esc(pg[0])+'</option>').join('');
+  sel.value=mine;
+ })}
+function rowHtml(a){
+ const isNew=!a;
+ const exp=a?a.expiresAt:Date.now()+30*864e5;
+ const free=!!(a&&a.free);
+ return '<tr class="'+(isNew?'newrow':'')+'" data-orig="'+esc(a?a.user:'')+'">'+
+ '<td class="freecell"><input class="f-free" type="checkbox" aria-label="Miễn phí, không hết hạn" title="Tích vào là dùng miễn phí, không hết hạn"'+(free?' checked':'')+' onchange="applyFree(this)"></td>'+
+ '<td><input class="f-user" placeholder="Tên user" value="'+esc(a?a.user:'')+'"></td>'+
+ '<td><div class="pwwrap"><input class="f-pass" type="password" placeholder="'+(isNew?'Password':'Để trống giữ cũ')+'"><button class="eye" type="button" aria-label="Hiện hoặc ẩn password" onclick="toggleEye(this)">👁</button></div></td>'+
+ '<td><input class="f-phone" placeholder="Số điện thoại" inputmode="tel" autocomplete="tel" value="'+esc(a?a.phone:'')+'"></td>'+
+ '<td><select class="f-link">'+pageOptions(a?a.pageUrl:'')+'</select></td>'+
+ '<td><div class="days"><button type="button" aria-label="Giảm một ngày" onclick="stepDays(this,-1)"'+(free?' disabled':'')+'>−</button><input class="f-days" type="number" min="0" step="1" inputmode="numeric" value="'+daysLeft(exp)+'" oninput="setDays(this)"'+(free?' disabled':'')+'><button type="button" aria-label="Tăng một ngày" onclick="stepDays(this,1)"'+(free?' disabled':'')+'>+</button></div></td>'+
+ '<td><span class="exptext"'+(free?'':' style="display:none"')+'>Không hết hạn</span><input class="f-exp" type="datetime-local" value="'+localVal(exp)+'" onchange="syncDays(this)"'+(free?' style="display:none"':'')+'></td>'+
+ '<td>'+(free?'<span class="badge free">Miễn phí</span>':isNew?'<span class="badge new">Hàng mới</span>':a.expired?'<span class="badge over">Hết hạn</span>':'<span class="badge on">Còn hạn</span>')+'</td>'+
+ '<td><div class="acts"><button class="save" onclick="saveRow(this)">Lưu</button>'+
+ (isNew?'':'<button class="del" onclick="delRow(this)">Xóa</button>')+
+ '</div></td></tr>'}
+function markDirty(tr){tr.classList.add('dirty')}
+function applyFree(cb){const tr=cb.closest('tr'),free=cb.checked;
+ tr.querySelector('.f-days').disabled=free;
+ tr.querySelectorAll('.days button').forEach(b=>b.disabled=free);
+ tr.querySelector('.f-exp').style.display=free?'none':'';
+ tr.querySelector('.exptext').style.display=free?'':'none';markDirty(tr)}
+function setDays(inp){const tr=inp.closest('tr');let n=parseInt(inp.value,10);if(isNaN(n)||n<0)n=0;inp.value=n;
+ tr.querySelector('.f-exp').value=localVal(n===0?Date.now()-6e4:Date.now()+n*864e5);markDirty(tr)}
+function stepDays(btn,delta){const tr=btn.closest('tr');const inp=tr.querySelector('.f-days');
+ let n=(parseInt(inp.value,10)||0)+delta;if(n<0)n=0;inp.value=n;setDays(inp)}
+function syncDays(inp){const tr=inp.closest('tr');if(inp.value)tr.querySelector('.f-days').value=daysLeft(new Date(inp.value).getTime());markDirty(tr)}
+function bindRows(){document.querySelectorAll('#rows input,#rows select').forEach(i=>i.addEventListener('input',()=>markDirty(i.closest('tr'))));
+ document.querySelectorAll('#rows .f-link').forEach(sel=>{sel.addEventListener('change',refreshPageOptions);sel.addEventListener('input',refreshPageOptions)});
+ refreshPageOptions()}
+function pageRowHtml(name,url,rec){
+ const free=!!(rec&&rec.free),managed=!!rec;
+ const exp=rec&&rec.expiresAt?rec.expiresAt:Date.now()+30*864e5;
+ const expired=managed&&!free&&new Date(exp).getTime()<=Date.now();
+ return '<tr data-url="'+esc(url)+'">'+
+ '<td class="freecell"><input class="p-free" type="checkbox" aria-label="Miễn phí, không hết hạn"'+(free?' checked':'')+' onchange="applyFreePage(this)"></td>'+
+ '<td style="padding:10px"><b>'+esc(name)+'</b><br><span style="color:#5a6a86;font-size:12.5px">'+esc(url.replace('https://',''))+'</span></td>'+
+ '<td><div class="days"><button type="button" aria-label="Giảm một ngày" onclick="stepPageDays(this,-1)"'+(free?' disabled':'')+'>−</button><input class="p-days" type="number" min="0" step="1" inputmode="numeric" value="'+daysLeft(exp)+'" oninput="setPageDays(this)"'+(free?' disabled':'')+'><button type="button" aria-label="Tăng một ngày" onclick="stepPageDays(this,1)"'+(free?' disabled':'')+'>+</button></div></td>'+
+ '<td><span class="exptext"'+(free?'':' style="display:none"')+'>Không hết hạn</span><input class="p-exp" type="datetime-local" value="'+localVal(exp)+'" onchange="syncPageDays(this)"'+(free?' style="display:none"':'')+'></td>'+
+ '<td>'+(free?'<span class="badge free">Miễn phí</span>':!managed?'<span class="badge new">Chưa đặt hạn</span>':expired?'<span class="badge over">Đã hết hạn</span>':'<span class="badge on">Còn hạn</span>')+'</td>'+
+ '<td><div class="acts"><button class="save" onclick="savePage(this)">Lưu</button></div></td></tr>'}
+function applyFreePage(cb){const tr=cb.closest('tr'),free=cb.checked;
+ tr.querySelector('.p-days').disabled=free;
+ tr.querySelectorAll('.days button').forEach(b=>b.disabled=free);
+ tr.querySelector('.p-exp').style.display=free?'none':'';
+ tr.querySelector('.exptext').style.display=free?'':'none';markDirty(tr)}
+function setPageDays(inp){const tr=inp.closest('tr');let n=parseInt(inp.value,10);if(isNaN(n)||n<0)n=0;inp.value=n;
+ tr.querySelector('.p-exp').value=localVal(n===0?Date.now()-6e4:Date.now()+n*864e5);markDirty(tr)}
+function stepPageDays(btn,delta){const inp=btn.closest('tr').querySelector('.p-days');
+ let n=(parseInt(inp.value,10)||0)+delta;if(n<0)n=0;inp.value=n;setPageDays(inp)}
+function syncPageDays(inp){const tr=inp.closest('tr');if(inp.value)tr.querySelector('.p-days').value=daysLeft(new Date(inp.value).getTime());markDirty(tr)}
+async function loadPages(){const[ok,d]=await call({action:'list_pages',token});
+ const pages=(ok&&d.pages)||{};
+ $('pagerows').innerHTML=SALE_PAGES.map(p=>pageRowHtml(p[0],p[1],pages[p[1]])).join('')}
+async function savePage(btn){const tr=btn.closest('tr'),url=tr.dataset.url,
+ free=tr.querySelector('.p-free').checked,exp=tr.querySelector('.p-exp').value,
+ daysN=parseInt(tr.querySelector('.p-days').value,10);
+ btn.disabled=true;btn.textContent='Đang lưu…';
+ const[ok,d]=await call({action:'set_page',token,pageUrl:url,free,
+  expiresAt:free?(exp?new Date(exp).toISOString():undefined):daysN===0?new Date(Date.now()-6e4).toISOString():new Date(exp).toISOString()});
+ show('am',ok?(free?'Đã lưu · trang dùng miễn phí, không hết hạn':daysN===0?'Đã lưu · trang hết hạn ngay, khách mở sẽ thấy thông báo hết hạn':'Đã lưu · trang dùng đến '+fmt(d.expiresAt)):d.error,ok);
+ loadPages()}
+async function loadList(){const[ok,d]=await call({action:'list',token});accounts=d.accounts||[];
+ $('rows').innerHTML=accounts.map(rowHtml).join('')+Array.from({length:blank},()=>rowHtml(null)).join('');bindRows()}
+function exportTxt(){
+ if(!token)return show('am','Đăng nhập admin trước rồi mới xuất file được.',false);
+ const pageName=url=>{const p=PAGES.find(x=>x[1]===String(url||'').replace(/\/$/,''));return p?p[0]:''};
+ const lines=['DANH SÁCH TÀI KHOẢN','Xuất lúc: '+fmt(Date.now()),'Tổng số tài khoản: '+accounts.length,
+  'Lưu ý: file không có password, vì máy chủ chỉ lưu bản băm của password.',''];
+ if(!accounts.length)lines.push('(Chưa có tài khoản nào)');
+ accounts.forEach((a,i)=>{
+  const name=pageName(a.pageUrl);
+  lines.push((i+1)+'. User: '+a.user);
+  lines.push('   Số điện thoại: '+(a.phone||'(chưa có)'));
+  lines.push('   Trang web được cấp: '+(name?name+' - ':'')+(a.pageUrl||'(chưa có)'));
+  lines.push('   Ngày hết hạn: '+(a.free?'Không hết hạn (miễn phí)':fmt(a.expiresAt)));
+  lines.push('   Trạng thái: '+(a.free?'Miễn phí':new Date(a.expiresAt).getTime()<=Date.now()?'Hết hạn':'Còn hạn'));
+  lines.push('----------------------------------------')});
+ const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'});
+ const now=new Date(),pad=n=>String(n).padStart(2,'0');
+ const fname='danh-sach-tai-khoan-'+now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'.txt';
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ show('am','Đã xuất '+accounts.length+' tài khoản ra file '+fname,true)}
+function addBlank(){blank++;loadListKeep()}
+function loadListKeep(){const cur=[...document.querySelectorAll('#rows tr')].map(tr=>({
+ orig:tr.dataset.orig,user:tr.querySelector('.f-user').value,pass:tr.querySelector('.f-pass').value,
+ phone:tr.querySelector('.f-phone').value,link:tr.querySelector('.f-link').value,
+ days:tr.querySelector('.f-days').value,exp:tr.querySelector('.f-exp').value,free:tr.querySelector('.f-free').checked}));
+ $('rows').innerHTML=accounts.map(rowHtml).join('')+Array.from({length:blank},()=>rowHtml(null)).join('');
+ [...document.querySelectorAll('#rows tr')].forEach((tr,i)=>{const c=cur[i];if(!c)return;
+  tr.querySelector('.f-user').value=c.user;tr.querySelector('.f-pass').value=c.pass;
+  tr.querySelector('.f-phone').value=c.phone;if(c.link)tr.querySelector('.f-link').value=c.link;
+  tr.querySelector('.f-days').value=c.days;if(c.exp)tr.querySelector('.f-exp').value=c.exp;
+  const cb=tr.querySelector('.f-free');cb.checked=!!c.free;applyFree(cb);tr.classList.remove('dirty')});bindRows()}
+async function saveRow(btn){const tr=btn.closest('tr');
+ const user=tr.querySelector('.f-user').value.trim(),pass=tr.querySelector('.f-pass').value,
+  phone=tr.querySelector('.f-phone').value.trim(),link=tr.querySelector('.f-link').value,
+  exp=tr.querySelector('.f-exp').value,daysN=parseInt(tr.querySelector('.f-days').value,10),
+  free=tr.querySelector('.f-free').checked;
+ if(!user)return show('am','Nhập tên user trước.',false);
+ if(!link)return show('am','Chọn trang web được cấp trước.',false);
+ const dupRow=[...document.querySelectorAll('#rows tr')].find(r=>r!==tr&&r.dataset.orig&&r.querySelector('.f-link').value===link);
+ if(dupRow&&!(tr.dataset.orig&&accounts.some(a=>a.user===tr.dataset.orig&&a.pageUrl===link)))
+  return show('am','Trang web này đã cấp cho user "'+dupRow.dataset.orig+'" rồi, hãy chọn trang khác.',false);
+ if(!free&&!exp)return show('am','Chọn ngày hết hạn trước.',false);
+ btn.disabled=true;btn.textContent='Đang lưu…';
+ const[ok,d]=await call({action:'create',token,originalUser:tr.dataset.orig||'',user,phone,pageUrl:link,password:pass,free,expiresAt:free?(exp?new Date(exp).toISOString():undefined):daysN===0?new Date(Date.now()-6e4).toISOString():new Date(exp).toISOString()});
+ show('am',ok?(free?('Đã lưu '+d.user+' · Miễn phí, không hết hạn'):daysN===0?('Đã lưu '+d.user+' · Hết hạn ngay'):('Đã lưu '+d.user+' · dùng đến '+fmt(d.expiresAt))):d.error,ok);
+ if(ok)blank=1;loadList()}
+async function delRow(btn){const tr=btn.closest('tr');
+ if(!confirm('Xóa user '+tr.dataset.orig+'?'))return;
+ await call({action:'delete',token,user:tr.dataset.orig});loadList()}
+</script></body></html>
