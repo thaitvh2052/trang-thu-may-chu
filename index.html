@@ -1,326 +1,958 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quản lý tài khoản</title>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Trang quản lý tài khoản</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f4f6fb;margin:0;padding:14px;color:#16233c}
-.card{max-width:430px;margin:4vh auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 24px rgba(0,0,0,.08);transition:max-width .25s}
-body.wide .card{max-width:1180px;margin-top:2vh}
-h1{font-size:20px;text-align:center;margin:0 0 14px}
-.tabs{display:flex;background:#eef1f7;border-radius:12px;padding:4px;margin-bottom:14px;max-width:430px;margin-left:auto;margin-right:auto}
-.tabs button{flex:1;padding:9px;border:0;border-radius:9px;background:none;font-size:15px;font-weight:700;color:#5a6a86;cursor:pointer}
-.tabs button.on{background:#fff;color:#e4002b;box-shadow:0 1px 6px rgba(0,0,0,.1)}
-input,select{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ccd5e4;border-radius:11px;font-size:16px;background:#fff}
-input:focus,select:focus{outline:2px solid #e4002b33;border-color:#e4002b}
-.pwwrap{position:relative}.pwwrap input{padding-right:46px}
-.eye{position:absolute;right:6px;top:50%;transform:translateY(-60%);border:0;background:none;font-size:18px;cursor:pointer;padding:6px;line-height:1}
-.go{display:block;width:100%;padding:13px;border:0;border-radius:11px;background:#e4002b;color:#fff;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
-.go:active{opacity:.85}
-.msg{margin-top:10px;padding:10px 12px;border-radius:10px;display:none;font-size:14px;text-align:center;word-break:break-word}
-.ok{background:#e6f7ec;color:#116b33}.err{background:#fde8ec;color:#9c0c26}
-.hide{display:none}
-#openPage{margin-top:10px}
-.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #d7deeb;border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:1170px;font-size:14px}
-th,td{border:1px solid #e1e7f0;padding:0;text-align:left;vertical-align:middle}
-th{background:#eef1f7;color:#33415e;padding:9px 10px;font-size:13px;white-space:nowrap}
-td input,td select{border:0;border-radius:0;margin:0;padding:10px;font-size:14px;background:transparent;min-width:0}
-td input:focus,td select:focus{outline:none;background:#fff5f7;box-shadow:inset 0 0 0 2px #e4002b}
-td .pwwrap input{padding-right:38px}
-td .eye{transform:translateY(-50%)}
-tr.newrow td{background:#fffdf2}
-tr.dirty td{background:#fff8e6}
-.badge{display:inline-block;margin:6px 10px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.badge.on{background:#e6f7ec;color:#116b33}.badge.over{background:#fde8ec;color:#9c0c26}.badge.new{background:#fff3cd;color:#8a6d00}.badge.free{background:#116b33;color:#fff}
-td.freecell{text-align:center}td.freecell input{width:24px;height:24px;margin:8px 0;accent-color:#116b33;cursor:pointer}
-td input:disabled{background:#eef1f7;color:#8a97ad}.days button:disabled{opacity:.45;cursor:not-allowed}
-.exptext{display:block;padding:10px;font-weight:700;color:#116b33;white-space:nowrap}
-.acts{display:flex;gap:5px;padding:6px;white-space:nowrap}
-.acts button{padding:7px 10px;border:0;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
-.save{background:#e4002b;color:#fff}.del{background:#fde8ec;color:#9c0c26}
-.days{display:flex;align-items:stretch}
-.days button{width:34px;border:0;background:#eef1f7;font-size:17px;font-weight:700;cursor:pointer;color:#33415e}
-.days button:active{background:#e4002b;color:#fff}
-.days input{text-align:center;padding-left:2px;padding-right:2px}
-.btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.addrow{flex:1;min-width:160px;padding:11px;border:1.5px dashed #b9c4d8;border-radius:11px;background:#fbfcfe;color:#33415e;font-size:15px;font-weight:700;cursor:pointer}
-.exportbtn{padding:11px 18px;border:0;border-radius:11px;background:#116b33;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-.exportbtn:active{opacity:.85}
-.hint{font-size:13px;color:#5a6a86;margin:8px 2px 0;text-align:center}
-.guide{background:#eef4ff;border:1px solid #cfdefc;border-radius:11px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;line-height:1.55;color:#24365c}
-.guide b{color:#16233c}
-.subbtn{display:block;width:100%;margin-top:10px;padding:11px;border:1.5px dashed #b9c4d8;border-radius:11px;background:#fbfcfe;color:#33415e;font-size:15px;font-weight:700;cursor:pointer}
-.pwbox{margin-top:10px;padding:12px;border:1px solid #d7deeb;border-radius:11px;background:#fbfcfe}
-.pwbox h2{font-size:15px;margin:0 0 10px}
-.pwbox input:disabled{background:#eef1f7;color:#8a97ad}
-.go:disabled{background:#c9d2e0;cursor:not-allowed}
-</style></head><body>
-<div class="card">
-<h1>Quản lý tài khoản</h1>
-<div class="tabs">
-<button id="t1" class="on" onclick="tab(1)">Đăng nhập</button>
-<button id="t2" onclick="tab(2)">Admin</button>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#e7ebef; --card:#fff; --ink:#1b2a3a; --muted:#63738a; --line:#d4dbe3;
+    --xl:#217346; --xl-dark:#185c37; --xl-tint:#eaf3ee; --head:#eef1f4;
+    --navy:#0b2a52; --red:#d6002a; --red-bg:#fde7ec;
+    --green:#0c7a43; --green-bg:#e2f4ea; --blue:#0057b8; --blue-bg:#e3eefb;
+    --amber:#9a5b00; --amber-bg:#fdf0d8; --gray-bg:#e8edf3;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1600px;margin:0 auto;padding:14px 14px 40px}
+
+  /* ---------- Thanh tiêu đề kiểu Excel ---------- */
+  .titlebar{background:var(--xl);color:#fff;border-radius:14px 14px 0 0;
+    padding:16px 18px 14px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}
+  .titlebar .mark{flex:0 0 auto;width:42px;height:42px;border-radius:9px;background:#fff;
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:7px}
+  .titlebar .mark i{background:var(--xl);border-radius:2px}
+  .titlebar .mark i:nth-child(2){background:#7fbf9a}
+  .titlebar .mark i:nth-child(3){background:#7fbf9a}
+  .title-main{flex:1 1 340px;min-width:0}
+  .titlebar h1{margin:0;font-size:clamp(19px,3vw,25px);font-weight:800;line-height:1.25}
+  .titlebar p{margin:5px 0 0;font-size:13.5px;line-height:1.55;color:#dff0e5}
+  .titlebar p b{color:#fff}
+  .stats{display:flex;flex-wrap:wrap;gap:8px}
+  .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    border-radius:10px;padding:7px 12px;text-align:center;min-width:86px}
+  .stat .n{font-size:19px;font-weight:800;line-height:1.15}
+  .stat .t{font-size:11.5px;color:#dff0e5;line-height:1.3}
+
+  /* ---------- Ribbon công cụ ---------- */
+  .ribbon{background:var(--card);border:1px solid var(--line);border-top:0;
+    padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ribbon .search{flex:1 1 210px}
+  .ribbon input[type="search"],.ribbon select{min-height:40px;border:1px solid var(--line);
+    border-radius:9px;background:#fff;padding:8px 11px;font-size:14px;color:var(--ink)}
+  .ribbon input[type="search"]{width:100%}
+  .btn{min-height:40px;border-radius:9px;border:1px solid var(--line);background:#fff;
+    padding:8px 13px;font-size:13.5px;font-weight:600;color:var(--navy);white-space:nowrap}
+  .btn:hover{border-color:#a9c6b4;background:var(--xl-tint)}
+  .btn.primary{background:var(--xl);border-color:var(--xl);color:#fff}
+  .btn.primary:hover{background:var(--xl-dark)}
+  .btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn[aria-pressed="true"]{background:var(--xl-tint);border-color:var(--xl);color:var(--xl-dark)}
+
+  /* ---------- Thanh công thức ---------- */
+  .formula{background:#f7f9fa;border:1px solid var(--line);border-top:0;
+    display:flex;align-items:stretch;font-size:13px}
+  .formula .addr{flex:0 0 66px;display:grid;place-items:center;font-weight:700;color:var(--xl-dark);
+    border-right:1px solid var(--line);background:#fff;padding:7px 4px}
+  .formula .fx{flex:0 0 42px;display:grid;place-items:center;font-style:italic;
+    font-family:Georgia,serif;color:var(--muted);border-right:1px solid var(--line)}
+  .formula .val{flex:1;min-width:0;padding:8px 12px;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;color:var(--ink)}
+  .formula .val:empty::before{content:"Bấm vào một ô trong lưới để sửa trực tiếp như Excel";
+    color:var(--muted)}
+
+  /* ---------- Lưới Excel ---------- */
+  .sheet{background:#fff;border:1px solid var(--line);border-top:0}
+  table.grid{width:100%;border-collapse:collapse;table-layout:fixed}
+  .grid th,.grid td{border:1px solid var(--line);vertical-align:middle}
+  .grid thead th{position:sticky;top:0;z-index:3}
+  .grid tr.letters th{background:var(--head);color:var(--muted);font-size:11px;
+    font-weight:600;text-align:center;padding:3px 2px}
+  .grid tr.colnames th{background:var(--xl-tint);color:var(--xl-dark);font-size:13px;
+    font-weight:800;text-align:center;padding:9px 6px;line-height:1.3;
+    border-bottom:2px solid var(--xl)}
+  .grid tr.colnames th.sortable{cursor:pointer;user-select:none}
+  .grid tr.colnames th.sortable:hover{background:#dcefe2}
+  .grid th .arrow{font-size:11px}
+  .grid td{padding:5px 6px;background:#fff;font-size:13.5px}
+  .grid tbody tr:nth-child(even) td{background:#f8faf9}
+  .grid tbody tr:hover td{background:#eef6f1}
+  .grid tbody tr.expired td{background:#fff5f6}
+  .grid tbody tr.soon td{background:#fffaf0}
+  .grid tbody tr.group-start td{border-top:2px solid #b9cdbf}
+  .grid td:focus-within{box-shadow:inset 0 0 0 2px var(--xl);background:#fff}
+  .grid td input[type="text"],.grid td input[type="tel"],.grid td input[type="password"],
+  .grid td textarea{
+    width:100%;min-width:0;border:0;background:transparent;padding:5px 4px;
+    font-size:13.5px;color:var(--ink);border-radius:4px}
+  .grid td textarea{resize:none;overflow:hidden;line-height:1.35;
+    field-sizing:content;font-family:inherit}
+  .grid td input:focus,.grid td textarea:focus{outline:none}
+  .c-group textarea{font-size:13px}
+  .c-name textarea{font-size:13.5px}
+  .c-link textarea,.c-github textarea{word-break:break-all;line-height:1.4}
+  .c-stt{text-align:center;font-weight:800;color:var(--muted);background:var(--head)!important}
+  .c-group textarea{font-weight:600;color:var(--xl-dark)}
+  .c-name textarea{font-weight:700}
+  .c-link textarea{font-size:12px;color:var(--blue)}
+  .c-github textarea{font-size:12px;color:#24292f}
+  .c-phone input,.c-pass input{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .c-phone input.bad{color:var(--red);background:var(--red-bg);font-weight:700}
+  .c-check{text-align:center}
+  .c-check input{width:24px;height:24px;accent-color:var(--xl);cursor:pointer;margin:2px 0;
+    vertical-align:middle}
+  .c-expiry input[type="datetime-local"]{width:100%;min-width:0;border:1px solid var(--line);
+    border-radius:7px;padding:5px 6px;font-size:12.5px;background:#fff;color:var(--ink)}
+  .c-expiry input[type="datetime-local"]:disabled{background:#f1f4f7;color:#9aa7b5}
+  .quick{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .quick button{min-height:28px;border-radius:6px;border:1px solid var(--line);background:#fff;
+    padding:3px 8px;font-size:11.5px;font-weight:600;color:var(--xl-dark)}
+  .quick button:hover{background:var(--xl-tint);border-color:#a9c6b4}
+  .free-note{font-size:12px;color:var(--muted);padding:2px 4px}
+  .chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;
+    padding:3px 9px;line-height:1.3;white-space:nowrap}
+  .chip.free{background:var(--green-bg);color:var(--green)}
+  .chip.ok{background:var(--blue-bg);color:var(--blue)}
+  .chip.soon{background:var(--amber-bg);color:var(--amber)}
+  .chip.expired{background:var(--red-bg);color:var(--red)}
+  .chip.nodate{background:var(--gray-bg);color:var(--muted)}
+  .remain{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+  .remain b{color:var(--ink)}
+  .act-row{display:flex;flex-wrap:wrap;gap:4px}
+  .mini{min-height:30px;border-radius:7px;border:1px solid var(--line);background:#fff;
+    padding:4px 8px;font-size:12px;font-weight:600;color:var(--navy);
+    text-decoration:none;display:inline-grid;place-items:center}
+  .mini:hover{background:var(--xl-tint)}
+  .mini.danger{color:var(--red)}
+  .mini.danger.armed{background:var(--red);border-color:var(--red);color:#fff}
+  .empty{background:#fff;border-top:1px dashed #b9c7d8;padding:26px 16px;
+    text-align:center;color:var(--muted);font-size:14.5px}
+
+  /* ---------- Tab sheet ở chân lưới ---------- */
+  .tabsbar{display:flex;flex-wrap:wrap;gap:4px;background:#eef1f4;border:1px solid var(--line);
+    border-top:0;border-radius:0 0 14px 14px;padding:6px 8px 8px;align-items:center}
+  .sheet-tab{min-height:36px;border:1px solid transparent;border-radius:8px;background:transparent;
+    padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .sheet-tab:hover{background:#fff}
+  .sheet-tab.active{background:#fff;color:var(--xl-dark);font-weight:800;
+    border-color:var(--line);box-shadow:inset 0 -3px 0 var(--xl)}
+  .sheet-tab .cnt{font-size:11px;font-weight:700;background:var(--gray-bg);color:var(--navy);
+    border-radius:999px;padding:1px 7px;margin-left:5px}
+  .sheet-tab.active .cnt{background:var(--xl-tint);color:var(--xl-dark)}
+  .note{margin:12px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .note b{color:var(--ink)}
+
+  /* ---------- Khung đăng nhập xem thử ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(11,42,82,.45);display:none;
+    align-items:flex-start;justify-content:center;padding:22px 14px;overflow:auto;z-index:50}
+  .overlay.open{display:flex}
+  .login-card{background:#fff;border-radius:16px;width:100%;max-width:440px;
+    padding:20px 18px 16px;box-shadow:0 14px 40px rgba(11,42,82,.25)}
+  .login-card h2{margin:0 0 14px;text-align:center;font-size:20px;color:var(--navy)}
+  .ltabs{display:grid;grid-template-columns:1fr 1fr;background:#e9eef5;border-radius:12px;padding:4px;gap:4px}
+  .ltabs button{min-height:40px;border:0;border-radius:9px;background:transparent;
+    font-weight:700;font-size:14.5px;color:var(--muted)}
+  .ltabs button.active{background:#fff;color:var(--xl-dark);box-shadow:0 1px 4px rgba(11,42,82,.12)}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+  .field input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;
+    padding:9px 11px;font-size:15px;color:var(--ink);background:#fff}
+  .field input:focus{outline:2px solid rgba(33,115,70,.35);border-color:var(--xl)}
+  .field .hint{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+  .pass-wrap{display:flex;gap:6px}
+  .pass-wrap input{flex:1;min-width:0}
+  .pass-wrap .mini{min-height:44px;padding:4px 12px}
+  .login-card .big{width:100%;min-height:48px;margin-top:14px;border-radius:12px;border:0;
+    background:var(--xl);color:#fff;font-weight:700;font-size:15.5px}
+  .login-card .big:hover{background:var(--xl-dark)}
+  .login-card .ghost{width:100%;min-height:46px;margin-top:10px;border-radius:12px;
+    border:1.5px dashed #b9c7d8;background:#fff;color:var(--navy);font-weight:700;font-size:14.5px}
+  .login-msg{margin-top:12px;font-size:14px;line-height:1.6;border-radius:11px;padding:10px 12px;display:none}
+  .login-msg.show{display:block}
+  .login-msg.ok{background:var(--green-bg);color:#075c31}
+  .login-msg.err{background:var(--red-bg);color:#a30020}
+  .login-msg.warn{background:var(--amber-bg);color:#7a4800}
+  .login-msg ul{margin:6px 0 0;padding-left:18px}
+  .close-x{float:right;min-width:38px;min-height:38px;border:1px solid var(--line);
+    border-radius:10px;background:#fff;font-size:16px;color:var(--navy)}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--navy);color:#fff;font-size:14px;font-weight:600;border-radius:12px;
+    padding:11px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:60;
+    max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- Điện thoại / máy tính bảng: lưới xếp lại, không trượt ngang ---------- */
+  @media (max-width:1080px){
+    .grid thead{display:none}
+    .grid,.grid tbody{display:block}
+    .grid tbody{padding:10px}
+    .grid tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);
+      border-radius:12px;overflow:hidden;margin-bottom:10px;background:#fff}
+    .grid tbody tr.group-start td{border-top:0}
+    .grid td{display:block;border:0;border-bottom:1px solid var(--line);
+      border-right:1px solid var(--line);padding:8px 10px;min-width:0}
+    .grid td::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:700;
+      color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+    .c-stt{text-align:left;font-size:16px}
+    .c-name,.c-link,.c-github,.c-expiry,.c-status,.c-act{grid-column:1/-1;border-right:0}
+    .c-group,.c-pass{border-right:0}
+    .c-check{text-align:left}
+    .c-check .check-text{font-size:13px;font-weight:600;color:var(--navy);margin-left:8px}
+    .grid td input[type="text"],.grid td input[type="tel"],.grid td input[type="password"],
+    .grid td textarea{padding:6px 2px;font-size:14.5px}
+    .c-link textarea,.c-github textarea{font-size:13px}
+    .act-row .mini{min-height:38px;padding:6px 14px;font-size:13px}
+    .quick button{min-height:34px;padding:5px 12px;font-size:12.5px}
+  }
+  @media (min-width:1081px){
+    .c-check .check-text{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:10px 8px 36px}
+    .titlebar{padding:14px 14px 12px}
+    .stats{width:100%}
+    .stat{flex:1 1 40%}
+    .ribbon .btn{flex:1 1 auto}
+    .ribbon select{flex:1 1 150px}
+    .formula .addr{flex-basis:52px}
+  }
+  @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+  @media print{
+    .ribbon,.tabsbar,.note,.formula,.overlay,.toast,.c-act{display:none!important}
+    body{background:#fff}.wrap{max-width:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="titlebar">
+    <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="title-main">
+      <h1>Bảng quản lý tài khoản các trang</h1>
+      <p>Lưới kiểu Excel — bấm vào ô nào sửa trực tiếp ô đó. <b>Mật khẩu mặc định của mọi trang là
+      0949410676</b>, chủ trang đăng nhập rồi đổi lại. User là số điện thoại; trang chưa có số thật
+      đang để số demo <b>0949 410 676</b>. <b>Không check</b> cột tính hạn thì dùng
+      <b>miễn phí mãi mãi</b>, <b>check vào</b> thì tính tới ngày giờ hết hạn. Cột <b>Link GitHub</b> đã nạp sẵn kho của từng trang.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="ribbon">
+    <div class="search"><input type="search" id="q" placeholder="Tìm tên trang, link trang, link GitHub, số điện thoại…" aria-label="Tìm trang"></div>
+    <select id="filterStatus" aria-label="Lọc theo trạng thái">
+      <option value="">Mọi trạng thái</option>
+      <option value="free">Miễn phí mãi mãi</option>
+      <option value="ok">Có hạn — còn hạn</option>
+      <option value="soon">Sắp hết hạn (≤ 7 ngày)</option>
+      <option value="expired">Đã hết hạn</option>
+      <option value="nodate">Đã check, chưa đặt ngày</option>
+    </select>
+    <button class="btn" id="addRow" type="button">+ Thêm dòng</button>
+    <button class="btn" id="checkAll" type="button">Check tất cả</button>
+    <button class="btn" id="uncheckAll" type="button">Bỏ check tất cả</button>
+    <button class="btn" id="togglePass" type="button" aria-pressed="false">Hiện mật khẩu</button>
+    <button class="btn navy" id="openLogin" type="button">Xem thử đăng nhập</button>
+    <button class="btn" id="exportCsv" type="button">Tải file Excel (CSV)</button>
+    <button class="btn primary" id="exportJson" type="button">Tải file cấu hình</button>
+  </div>
+
+  <div class="formula" aria-hidden="true">
+    <div class="addr" id="cellAddr">A1</div>
+    <div class="fx">fx</div>
+    <div class="val" id="cellVal"></div>
+  </div>
+
+  <div class="sheet">
+    <table class="grid" id="grid">
+      <colgroup>
+        <col style="width:2.8%"><col style="width:8.5%"><col style="width:12%">
+        <col style="width:14.5%"><col style="width:14.5%"><col style="width:8.4%">
+        <col style="width:8.4%"><col style="width:5%"><col style="width:13.4%">
+        <col style="width:9.5%"><col style="width:6.5%">
+      </colgroup>
+      <thead>
+        <tr class="letters"><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th>
+          <th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th></tr>
+        <tr class="colnames">
+          <th>STT</th>
+          <th>Lĩnh vực</th>
+          <th class="sortable" data-sort="name" title="Bấm để sắp xếp theo tên">Tên trang <span class="arrow"></span></th>
+          <th>Link trang</th>
+          <th>Link GitHub</th>
+          <th>User<br>(số điện thoại)</th>
+          <th>Password</th>
+          <th>Check<br>tính hạn</th>
+          <th class="sortable" data-sort="expiry" title="Bấm để sắp xếp theo ngày hết hạn">Ngày giờ hết hạn <span class="arrow"></span></th>
+          <th class="sortable" data-sort="status" title="Bấm để sắp xếp theo trạng thái">Trạng thái <span class="arrow"></span></th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>Không có trang nào khớp bộ lọc. Anh xóa bớt chữ tìm kiếm hoặc đổi sheet bên dưới nhé.</div>
+  </div>
+
+  <nav class="tabsbar" id="sheetTabs" aria-label="Sheet theo lĩnh vực"></nav>
+
+  <p class="note">Bản xem thử để anh chốt cách quản lý: sửa trên lưới này chưa nối máy chủ thật.
+  Anh chỉnh xong bấm <b>Tải file cấu hình</b> gửi lại, em gắn vào từng trang để hết hạn là tự khóa.
+  File Excel (CSV) mở bằng Excel đọc được ngay.</p>
+</main>
+
+<!-- Khung đăng nhập / đổi mật khẩu xem thử -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <button class="close-x" id="closeLogin" type="button" aria-label="Đóng">✕</button>
+    <h2 id="loginTitle">Quản lý tài khoản</h2>
+    <div class="ltabs" role="tablist">
+      <button type="button" id="tabLogin" class="active">Đăng nhập</button>
+      <button type="button" id="tabAdmin">Admin</button>
+    </div>
+
+    <div id="paneLogin">
+      <div class="field"><label for="loginPhone">Số điện thoại (user)</label>
+        <input type="tel" id="loginPhone" placeholder="Ví dụ: 0949 410 676" inputmode="tel" autocomplete="username"></div>
+      <div class="field"><label for="loginPass">Mật khẩu</label>
+        <div class="pass-wrap">
+          <input type="password" id="loginPass" placeholder="Mật khẩu mặc định: 0949410676" autocomplete="current-password">
+          <button class="mini" type="button" data-eye="loginPass">Hiện</button>
+        </div>
+        <div class="hint">Chưa đổi thì mật khẩu mặc định là <b>0949410676</b>.</div></div>
+      <button class="big" id="doLogin" type="button">Đăng nhập</button>
+      <button class="ghost" id="showChange" type="button">Đổi mật khẩu</button>
+    </div>
+
+    <div id="paneChange" hidden>
+      <div class="field"><label for="chgPhone">Số điện thoại (user)</label>
+        <input type="tel" id="chgPhone" placeholder="Số điện thoại của trang" inputmode="tel"></div>
+      <div class="field"><label for="chgOld">Mật khẩu hiện tại</label>
+        <div class="pass-wrap">
+          <input type="password" id="chgOld" placeholder="Mặc định là 0949410676">
+          <button class="mini" type="button" data-eye="chgOld">Hiện</button>
+        </div></div>
+      <div class="field"><label for="chgNew">Mật khẩu mới</label>
+        <div class="pass-wrap">
+          <input type="password" id="chgNew" placeholder="Ít nhất 6 ký tự">
+          <button class="mini" type="button" data-eye="chgNew">Hiện</button>
+        </div></div>
+      <div class="field"><label for="chgNew2">Nhập lại mật khẩu mới</label>
+        <input type="password" id="chgNew2" placeholder="Nhập lại cho chắc"></div>
+      <button class="big" id="doChange" type="button">Đặt lại mật khẩu</button>
+      <button class="ghost" id="backLogin" type="button">← Quay lại đăng nhập</button>
+    </div>
+
+    <div id="paneAdmin" hidden>
+      <p style="margin:14px 2px 0;color:var(--muted);font-size:14px;line-height:1.6">
+        Admin là anh: quản lý hết các trang ở lưới phía sau — đặt số điện thoại, đặt mật khẩu,
+        check tính hạn hay để miễn phí mãi mãi cho từng trang.</p>
+      <button class="big" id="goAdmin" type="button">Vào bảng quản lý</button>
+    </div>
+
+    <div class="login-msg" id="loginMsg" role="status"></div>
+  </div>
 </div>
 
-<div id="v1">
-<input id="u" placeholder="Tên user" autocomplete="username">
-<div class="pwwrap"><input id="p" type="password" placeholder="Mật khẩu" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
-<button class="go" onclick="login()">Đăng nhập</button>
-<div id="m" class="msg"></div>
-<a id="openPage" class="go hide" target="_blank" rel="noopener">Mở trang của bạn</a>
-<button class="subbtn" type="button" onclick="$('uchange').classList.toggle('hide');$('cu').value=$('u').value">Đổi mật khẩu</button>
-<div id="uchange" class="pwbox hide">
-<h2>Đổi mật khẩu</h2>
-<input id="cu" placeholder="Tên user" autocomplete="username">
-<div class="pwwrap"><input id="cold" type="password" placeholder="Mật khẩu cũ" autocomplete="current-password" oninput="lockNew('u')"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
-<button class="go" type="button" onclick="verifyOld('u')">Kiểm tra mật khẩu cũ</button>
-<div class="pwwrap" style="margin-top:10px"><input id="cnew" type="password" placeholder="Mật khẩu mới" autocomplete="new-password" disabled><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
-<div class="pwwrap"><input id="cnew2" type="password" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" disabled onkeydown="if(event.key==='Enter')changePw('u')"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
-<button id="cgo" class="go" type="button" onclick="changePw('u')" disabled>Đổi mật khẩu</button>
-<div id="cm" class="msg"></div>
-</div>
-</div>
+<div class="toast" id="toast" role="status"></div>
+<datalist id="groupList"></datalist>
 
-<div id="v2" class="hide">
-<div id="alogin">
-<input id="au" value="admin" placeholder="Tài khoản admin">
-<div class="pwwrap"><input id="ap" type="password" placeholder="Mật khẩu admin" onkeydown="if(event.key==='Enter')adminLogin()"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
-<button class="go" onclick="adminLogin()">Vào admin</button>
-</div>
-<div id="am" class="msg"></div>
-<div id="panel" class="hide">
-<div class="guide"><b>Hạn dùng bản quyền từng trang bán hàng:</b> khách mở trang xem và mua bình thường, không cần password. Tích <b>Miễn phí</b> là trang dùng không hết hạn. Bỏ tích, gõ <b>số ngày</b> rồi bấm <b>Lưu</b>: hết ngày đó trang tự hiện thông báo "Trang web đã hết hạn dùng", khách không xem được nữa. Chưa đặt hạn thì trang đang mở bình thường.</div>
-<div class="gridwrap" style="margin-bottom:14px"><table style="min-width:860px">
-<thead><tr>
-<th style="width:86px">Miễn phí</th>
-<th>Trang web bán hàng</th>
-<th style="width:130px">Số ngày</th>
-<th style="width:190px">Ngày hết hạn</th>
-<th style="width:150px">Trạng thái</th>
-<th style="width:110px">Thao tác</th>
-</tr></thead>
-<tbody id="pagerows"></tbody>
-</table></div>
-<div class="guide"><b>Cách cấp tài khoản:</b> ở hàng mới, gõ <b>tên user</b> (mỗi người một tên riêng, trùng tên người khác máy chủ không cho lưu) → gõ <b>password</b> (bấm con mắt để xem) → gõ <b>số điện thoại</b> để liên lạc → <b>chọn trang web</b> được cấp → gõ <b>số ngày</b> dùng (0 ngày là hết hạn ngay) → bấm <b>Lưu</b>. Giao tên user + password cho người đó đăng nhập. Muốn <b>gia hạn</b>: tăng số ngày ở hàng của họ rồi bấm Lưu. Tích ô <b>Miễn phí</b> ở đầu hàng rồi bấm Lưu: tài khoản đó dùng miễn phí, không hết hạn luôn; bỏ tích rồi Lưu thì tính hạn theo số ngày như thường.</div>
-<div class="gridwrap"><table>
-<thead><tr>
-<th style="width:86px">Miễn phí</th>
-<th style="width:140px">User</th>
-<th style="width:160px">Password</th>
-<th style="width:140px">Số điện thoại</th>
-<th style="width:210px">Trang web được cấp</th>
-<th style="width:130px">Số ngày</th>
-<th style="width:190px">Ngày hết hạn</th>
-<th style="width:105px">Trạng thái</th>
-<th style="width:150px">Thao tác</th>
-</tr></thead>
-<tbody id="rows"></tbody>
-</table></div>
-<div class="btnrow">
-<button class="addrow" onclick="addBlank()">+ Thêm hàng</button>
-<button class="exportbtn" onclick="exportTxt()">⬇ Xuất file TXT</button>
-</div>
-<p class="hint">Nhập trực tiếp vào lưới rồi bấm Lưu. Tích ô Miễn phí ở đầu hàng là dùng miễn phí không hết hạn. Password để trống là giữ mật khẩu cũ. Số ngày: bấm − / + hoặc gõ số ngày, ngày hết hạn tự đổi theo. Nút Xuất file TXT tải danh sách tài khoản đã lưu (không có password, vì máy chủ chỉ lưu bản băm).</p>
-<div class="pwbox" style="max-width:430px">
-<h2>Đổi mật khẩu admin</h2>
-<div class="pwwrap"><input id="acold" type="password" placeholder="Mật khẩu cũ" autocomplete="current-password" oninput="lockNew('a')"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
-<button class="go" type="button" onclick="verifyOld('a')">Kiểm tra mật khẩu cũ</button>
-<div class="pwwrap" style="margin-top:10px"><input id="acnew" type="password" placeholder="Mật khẩu mới" autocomplete="new-password" disabled><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
-<div class="pwwrap"><input id="acnew2" type="password" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" disabled onkeydown="if(event.key==='Enter')changePw('a')"><button class="eye" type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="toggleEye(this)">👁</button></div>
-<button id="acgo" class="go" type="button" onclick="changePw('a')" disabled>Đổi mật khẩu admin</button>
-<div id="acm" class="msg"></div>
-</div>
-</div>
-</div>
-</div>
 <script>
-let token='',accounts=[],blank=1;
-const PAGES=[
- ['Kim Thu VinaPhone','https://kim-thu-vinaphone-chauthanh.vercel.app'],
- ['VNPT VinaPhone Bình','https://vnpt-vinaphone-binh.vercel.app'],
- ['VNPT Lê Thanh Thảo','https://vnpt-le-thanh-thao.vercel.app'],
- ['Lý Thu Thảo VinaPhone','https://ly-thu-thao-vinaphone.vercel.app'],
- ['Nguyễn Ngọc Thảo Viettel','https://nguyen-ngoc-thao-viettel.vercel.app'],
- ['Chợ Tết cùng Hạnh','https://cho-tet-cung-hanh-bay.vercel.app'],
- ['Thế Giới Tuổi Thơ','https://the-gioi-tuoi-tho.vercel.app'],
- ['Bảo Việt Thu Thảo','https://bao-viet-thu-thao.vercel.app']
-];
-const SALE_PAGES=[
- ['Kim Thu VinaPhone','https://kim-thu-vinaphone-chauthanh.vercel.app'],
- ['VNPT VinaPhone Bình','https://vnpt-vinaphone-binh.vercel.app'],
- ['VNPT Lê Thanh Thảo','https://vnpt-le-thanh-thao.vercel.app'],
- ['Lý Thu Thảo VinaPhone','https://ly-thu-thao-vinaphone.vercel.app'],
- ['Nguyễn Ngọc Thảo Viettel','https://nguyen-ngoc-thao-viettel.vercel.app'],
- ['Bảo Việt Thu Thảo','https://bao-viet-thu-thao.vercel.app']
-];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toggleEye(btn){const i=btn.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';i.focus()}
-function tab(n){$('v1').classList.toggle('hide',n!==1);$('v2').classList.toggle('hide',n!==2);
- $('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);
- document.body.classList.toggle('wide',n===2&&!!token)}
-function show(id,text,ok){const e=$(id);e.textContent=text;e.className='msg '+(ok?'ok':'err');e.style.display='block'}
-async function call(body){const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return[r.ok,await r.json()]}
-const fmt=d=>new Date(d).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-const localVal=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
-const daysLeft=d=>Math.max(0,Math.ceil((new Date(d).getTime()-Date.now())/864e5));
-async function login(){$('openPage').classList.add('hide');
- const[ok,d]=await call({action:'login',user:$('u').value,password:$('p').value});
- if(ok){const han=d.free?'dùng miễn phí · không hết hạn':'dùng đến '+fmt(d.expiresAt);
-  show('m','Vào được rồi · '+han,true);
-  if(d.pageUrl){$('openPage').href=d.pageUrl;$('openPage').textContent='Mở trang của bạn';$('openPage').classList.remove('hide')}
-  else show('m','Vào được rồi · '+han+' · chưa có trang được cấp, báo admin bổ sung',true)}
- else show('m',d.error+(d.expiresAt?' · hết hạn '+fmt(d.expiresAt):''),false)}
-async function adminLogin(){const[ok,d]=await call({action:'admin_login',user:$('au').value,password:$('ap').value});
- if(ok){token=d.token;$('alogin').classList.add('hide');$('panel').classList.remove('hide');$('am').style.display='none';document.body.classList.add('wide');loadList();loadPages()}
- else show('am',d.error,false)}
-const pwIds={u:['cu','cold','cnew','cnew2','cgo','cm'],a:[null,'acold','acnew','acnew2','acgo','acm']};
-function lockNew(w){const[,o,n,n2,g]=pwIds[w];$(n).disabled=true;$(n2).disabled=true;$(g).disabled=true}
-async function verifyOld(w){const[u,o,n,n2,g,m]=pwIds[w];
- if(w==='u'&&!$(u).value.trim())return show(m,'Nhập tên user trước.',false);
- if(!$(o).value)return show(m,'Nhập mật khẩu cũ trước.',false);
- const body=w==='u'?{action:'verify_old_password',user:$(u).value.trim(),oldPassword:$(o).value}
-  :{action:'verify_admin_old_password',token,oldPassword:$(o).value};
- const[ok,d]=await call(body);
- $(n).disabled=!ok;$(n2).disabled=!ok;$(g).disabled=!ok;
- show(m,ok?d.message:d.error,ok);if(ok)$(n).focus()}
-async function changePw(w){const[u,o,n,n2,g,m]=pwIds[w];
- if(!$(n).value)return show(m,'Nhập mật khẩu mới trước.',false);
- if($(n).value!==$(n2).value)return show(m,'Mật khẩu mới nhập lại chưa khớp.',false);
- const body=w==='u'?{action:'change_password',user:$(u).value.trim(),oldPassword:$(o).value,newPassword:$(n).value}
-  :{action:'change_admin_password',token,oldPassword:$(o).value,newPassword:$(n).value};
- const[ok,d]=await call(body);show(m,ok?d.message:d.error,ok);
- if(ok){$(o).value='';$(n).value='';$(n2).value='';lockNew(w);
-  if(w==='u')$('p').value='';else $('ap').value=''}}
-function pageOptions(cur){
- const known=PAGES.some(p=>p[1]===cur);
- return '<option value="">— Chọn trang web —</option>'+
-  PAGES.map(p=>'<option value="'+esc(p[1])+'"'+(p[1]===cur?' selected':'')+'>'+esc(p[0])+'</option>').join('')+
-  (cur&&!known?'<option value="" selected>Trang cũ chưa đúng danh sách, chọn lại</option>':'')}
-/* Trang đã chọn ở hàng khác thì ẩn khỏi danh sách sổ xuống của hàng này,
-   tránh cấp trùng một trang cho hai tài khoản. */
-function refreshPageOptions(){
- const selects=[...document.querySelectorAll('#rows .f-link')];
- selects.forEach(sel=>{
-  const mine=sel.value;
-  const taken=new Set(selects.filter(x=>x!==sel).map(x=>x.value).filter(Boolean));
-  const avail=PAGES.filter(pg=>pg[1]===mine||!taken.has(pg[1]));
-  sel.innerHTML='<option value="">— Chọn trang web —</option>'+
-   avail.map(pg=>'<option value="'+esc(pg[1])+'"'+(pg[1]===mine?' selected':'')+'>'+esc(pg[0])+'</option>').join('');
-  sel.value=mine;
- })}
-function rowHtml(a){
- const isNew=!a;
- const exp=a?a.expiresAt:Date.now()+30*864e5;
- const free=!!(a&&a.free);
- return '<tr class="'+(isNew?'newrow':'')+'" data-orig="'+esc(a?a.user:'')+'">'+
- '<td class="freecell"><input class="f-free" type="checkbox" aria-label="Miễn phí, không hết hạn" title="Tích vào là dùng miễn phí, không hết hạn"'+(free?' checked':'')+' onchange="applyFree(this)"></td>'+
- '<td><input class="f-user" placeholder="Tên user" value="'+esc(a?a.user:'')+'"></td>'+
- '<td><div class="pwwrap"><input class="f-pass" type="password" placeholder="'+(isNew?'Password':'Để trống giữ cũ')+'"><button class="eye" type="button" aria-label="Hiện hoặc ẩn password" onclick="toggleEye(this)">👁</button></div></td>'+
- '<td><input class="f-phone" placeholder="Số điện thoại" inputmode="tel" autocomplete="tel" value="'+esc(a?a.phone:'')+'"></td>'+
- '<td><select class="f-link">'+pageOptions(a?a.pageUrl:'')+'</select></td>'+
- '<td><div class="days"><button type="button" aria-label="Giảm một ngày" onclick="stepDays(this,-1)"'+(free?' disabled':'')+'>−</button><input class="f-days" type="number" min="0" step="1" inputmode="numeric" value="'+daysLeft(exp)+'" oninput="setDays(this)"'+(free?' disabled':'')+'><button type="button" aria-label="Tăng một ngày" onclick="stepDays(this,1)"'+(free?' disabled':'')+'>+</button></div></td>'+
- '<td><span class="exptext"'+(free?'':' style="display:none"')+'>Không hết hạn</span><input class="f-exp" type="datetime-local" value="'+localVal(exp)+'" onchange="syncDays(this)"'+(free?' style="display:none"':'')+'></td>'+
- '<td>'+(free?'<span class="badge free">Miễn phí</span>':isNew?'<span class="badge new">Hàng mới</span>':a.expired?'<span class="badge over">Hết hạn</span>':'<span class="badge on">Còn hạn</span>')+'</td>'+
- '<td><div class="acts"><button class="save" onclick="saveRow(this)">Lưu</button>'+
- (isNew?'':'<button class="del" onclick="delRow(this)">Xóa</button>')+
- '</div></td></tr>'}
-function markDirty(tr){tr.classList.add('dirty')}
-function applyFree(cb){const tr=cb.closest('tr'),free=cb.checked;
- tr.querySelector('.f-days').disabled=free;
- tr.querySelectorAll('.days button').forEach(b=>b.disabled=free);
- tr.querySelector('.f-exp').style.display=free?'none':'';
- tr.querySelector('.exptext').style.display=free?'':'none';markDirty(tr)}
-function setDays(inp){const tr=inp.closest('tr');let n=parseInt(inp.value,10);if(isNaN(n)||n<0)n=0;inp.value=n;
- tr.querySelector('.f-exp').value=localVal(n===0?Date.now()-6e4:Date.now()+n*864e5);markDirty(tr)}
-function stepDays(btn,delta){const tr=btn.closest('tr');const inp=tr.querySelector('.f-days');
- let n=(parseInt(inp.value,10)||0)+delta;if(n<0)n=0;inp.value=n;setDays(inp)}
-function syncDays(inp){const tr=inp.closest('tr');if(inp.value)tr.querySelector('.f-days').value=daysLeft(new Date(inp.value).getTime());markDirty(tr)}
-function bindRows(){document.querySelectorAll('#rows input,#rows select').forEach(i=>i.addEventListener('input',()=>markDirty(i.closest('tr'))));
- document.querySelectorAll('#rows .f-link').forEach(sel=>{sel.addEventListener('change',refreshPageOptions);sel.addEventListener('input',refreshPageOptions)});
- refreshPageOptions()}
-function pageRowHtml(name,url,rec){
- const free=!!(rec&&rec.free),managed=!!rec;
- const exp=rec&&rec.expiresAt?rec.expiresAt:Date.now()+30*864e5;
- const expired=managed&&!free&&new Date(exp).getTime()<=Date.now();
- return '<tr data-url="'+esc(url)+'">'+
- '<td class="freecell"><input class="p-free" type="checkbox" aria-label="Miễn phí, không hết hạn"'+(free?' checked':'')+' onchange="applyFreePage(this)"></td>'+
- '<td style="padding:10px"><b>'+esc(name)+'</b><br><span style="color:#5a6a86;font-size:12.5px">'+esc(url.replace('https://',''))+'</span></td>'+
- '<td><div class="days"><button type="button" aria-label="Giảm một ngày" onclick="stepPageDays(this,-1)"'+(free?' disabled':'')+'>−</button><input class="p-days" type="number" min="0" step="1" inputmode="numeric" value="'+daysLeft(exp)+'" oninput="setPageDays(this)"'+(free?' disabled':'')+'><button type="button" aria-label="Tăng một ngày" onclick="stepPageDays(this,1)"'+(free?' disabled':'')+'>+</button></div></td>'+
- '<td><span class="exptext"'+(free?'':' style="display:none"')+'>Không hết hạn</span><input class="p-exp" type="datetime-local" value="'+localVal(exp)+'" onchange="syncPageDays(this)"'+(free?' style="display:none"':'')+'></td>'+
- '<td>'+(free?'<span class="badge free">Miễn phí</span>':!managed?'<span class="badge new">Chưa đặt hạn</span>':expired?'<span class="badge over">Đã hết hạn</span>':'<span class="badge on">Còn hạn</span>')+'</td>'+
- '<td><div class="acts"><button class="save" onclick="savePage(this)">Lưu</button></div></td></tr>'}
-function applyFreePage(cb){const tr=cb.closest('tr'),free=cb.checked;
- tr.querySelector('.p-days').disabled=free;
- tr.querySelectorAll('.days button').forEach(b=>b.disabled=free);
- tr.querySelector('.p-exp').style.display=free?'none':'';
- tr.querySelector('.exptext').style.display=free?'':'none';markDirty(tr)}
-function setPageDays(inp){const tr=inp.closest('tr');let n=parseInt(inp.value,10);if(isNaN(n)||n<0)n=0;inp.value=n;
- tr.querySelector('.p-exp').value=localVal(n===0?Date.now()-6e4:Date.now()+n*864e5);markDirty(tr)}
-function stepPageDays(btn,delta){const inp=btn.closest('tr').querySelector('.p-days');
- let n=(parseInt(inp.value,10)||0)+delta;if(n<0)n=0;inp.value=n;setPageDays(inp)}
-function syncPageDays(inp){const tr=inp.closest('tr');if(inp.value)tr.querySelector('.p-days').value=daysLeft(new Date(inp.value).getTime());markDirty(tr)}
-async function loadPages(){const[ok,d]=await call({action:'list_pages',token});
- const pages=(ok&&d.pages)||{};
- $('pagerows').innerHTML=SALE_PAGES.map(p=>pageRowHtml(p[0],p[1],pages[p[1]])).join('')}
-async function savePage(btn){const tr=btn.closest('tr'),url=tr.dataset.url,
- free=tr.querySelector('.p-free').checked,exp=tr.querySelector('.p-exp').value,
- daysN=parseInt(tr.querySelector('.p-days').value,10);
- btn.disabled=true;btn.textContent='Đang lưu…';
- const[ok,d]=await call({action:'set_page',token,pageUrl:url,free,
-  expiresAt:free?(exp?new Date(exp).toISOString():undefined):daysN===0?new Date(Date.now()-6e4).toISOString():new Date(exp).toISOString()});
- show('am',ok?(free?'Đã lưu · trang dùng miễn phí, không hết hạn':daysN===0?'Đã lưu · trang hết hạn ngay, khách mở sẽ thấy thông báo hết hạn':'Đã lưu · trang dùng đến '+fmt(d.expiresAt)):d.error,ok);
- loadPages()}
-async function loadList(){const[ok,d]=await call({action:'list',token});accounts=d.accounts||[];
- $('rows').innerHTML=accounts.map(rowHtml).join('')+Array.from({length:blank},()=>rowHtml(null)).join('');bindRows()}
-function exportTxt(){
- if(!token)return show('am','Đăng nhập admin trước rồi mới xuất file được.',false);
- const pageName=url=>{const p=PAGES.find(x=>x[1]===String(url||'').replace(/\/$/,''));return p?p[0]:''};
- const lines=['DANH SÁCH TÀI KHOẢN','Xuất lúc: '+fmt(Date.now()),'Tổng số tài khoản: '+accounts.length,
-  'Lưu ý: file không có password, vì máy chủ chỉ lưu bản băm của password.',''];
- if(!accounts.length)lines.push('(Chưa có tài khoản nào)');
- accounts.forEach((a,i)=>{
-  const name=pageName(a.pageUrl);
-  lines.push((i+1)+'. User: '+a.user);
-  lines.push('   Số điện thoại: '+(a.phone||'(chưa có)'));
-  lines.push('   Trang web được cấp: '+(name?name+' - ':'')+(a.pageUrl||'(chưa có)'));
-  lines.push('   Ngày hết hạn: '+(a.free?'Không hết hạn (miễn phí)':fmt(a.expiresAt)));
-  lines.push('   Trạng thái: '+(a.free?'Miễn phí':new Date(a.expiresAt).getTime()<=Date.now()?'Hết hạn':'Còn hạn'));
-  lines.push('----------------------------------------')});
- const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'});
- const now=new Date(),pad=n=>String(n).padStart(2,'0');
- const fname='danh-sach-tai-khoan-'+now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'.txt';
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(a.href),4000);
- show('am','Đã xuất '+accounts.length+' tài khoản ra file '+fname,true)}
-function addBlank(){blank++;loadListKeep()}
-function loadListKeep(){const cur=[...document.querySelectorAll('#rows tr')].map(tr=>({
- orig:tr.dataset.orig,user:tr.querySelector('.f-user').value,pass:tr.querySelector('.f-pass').value,
- phone:tr.querySelector('.f-phone').value,link:tr.querySelector('.f-link').value,
- days:tr.querySelector('.f-days').value,exp:tr.querySelector('.f-exp').value,free:tr.querySelector('.f-free').checked}));
- $('rows').innerHTML=accounts.map(rowHtml).join('')+Array.from({length:blank},()=>rowHtml(null)).join('');
- [...document.querySelectorAll('#rows tr')].forEach((tr,i)=>{const c=cur[i];if(!c)return;
-  tr.querySelector('.f-user').value=c.user;tr.querySelector('.f-pass').value=c.pass;
-  tr.querySelector('.f-phone').value=c.phone;if(c.link)tr.querySelector('.f-link').value=c.link;
-  tr.querySelector('.f-days').value=c.days;if(c.exp)tr.querySelector('.f-exp').value=c.exp;
-  const cb=tr.querySelector('.f-free');cb.checked=!!c.free;applyFree(cb);tr.classList.remove('dirty')});bindRows()}
-async function saveRow(btn){const tr=btn.closest('tr');
- const user=tr.querySelector('.f-user').value.trim(),pass=tr.querySelector('.f-pass').value,
-  phone=tr.querySelector('.f-phone').value.trim(),link=tr.querySelector('.f-link').value,
-  exp=tr.querySelector('.f-exp').value,daysN=parseInt(tr.querySelector('.f-days').value,10),
-  free=tr.querySelector('.f-free').checked;
- if(!user)return show('am','Nhập tên user trước.',false);
- if(!link)return show('am','Chọn trang web được cấp trước.',false);
- const dupRow=[...document.querySelectorAll('#rows tr')].find(r=>r!==tr&&r.dataset.orig&&r.querySelector('.f-link').value===link);
- if(dupRow&&!(tr.dataset.orig&&accounts.some(a=>a.user===tr.dataset.orig&&a.pageUrl===link)))
-  return show('am','Trang web này đã cấp cho user "'+dupRow.dataset.orig+'" rồi, hãy chọn trang khác.',false);
- if(!free&&!exp)return show('am','Chọn ngày hết hạn trước.',false);
- btn.disabled=true;btn.textContent='Đang lưu…';
- const[ok,d]=await call({action:'create',token,originalUser:tr.dataset.orig||'',user,phone,pageUrl:link,password:pass,free,expiresAt:free?(exp?new Date(exp).toISOString():undefined):daysN===0?new Date(Date.now()-6e4).toISOString():new Date(exp).toISOString()});
- show('am',ok?(free?('Đã lưu '+d.user+' · Miễn phí, không hết hạn'):daysN===0?('Đã lưu '+d.user+' · Hết hạn ngay'):('Đã lưu '+d.user+' · dùng đến '+fmt(d.expiresAt))):d.error,ok);
- if(ok)blank=1;loadList()}
-async function delRow(btn){const tr=btn.closest('tr');
- if(!confirm('Xóa user '+tr.dataset.orig+'?'))return;
- await call({action:'delete',token,user:tr.dataset.orig});loadList()}
-</script></body></html>
+(function(){
+  "use strict";
+
+  /* ===== Nạp sẵn danh sách các trang đang làm =====
+     Mật khẩu mặc định của mọi trang: 0949410676 (chủ trang đổi lại sau).
+     Trang chưa có số thật thì user để số demo 0949 410 676. */
+  var DEFAULT_PASS = "0949410676";
+  var DEMO_PHONE = "0949 410 676";
+  var RAW = [
+    ["VNPT / VinaPhone","VNPT Nhớ — kinh doanh","https://vnpt-vinaphone-van-nho.vercel.app/","0949 396 569","vnpt-vinaphone-nho"],
+    ["VNPT / VinaPhone","VNPT Kim Thu — kinh doanh","https://vnpt-vinaphone-kim-thu-orcin.vercel.app/","0819 212 717","vnpt-vinaphone-kim-thu"],
+    ["VNPT / VinaPhone","VNPT Thanh Nhàn — kỹ thuật","https://vnpt-duong-thanh-nhan.vercel.app/","0916 376 737","vnpt-thanh-nhan"],
+    ["VNPT / VinaPhone","VNPT Thanh Mai","https://vnpt-vinaphone-thanh-mai-tau.vercel.app/","","vnpt-vinaphone-thanh-mai"],
+    ["VNPT / VinaPhone","VNPT Lý Thu Thảo","https://vnpt-vinaphone-ly-thu-thao.vercel.app/","","vnpt-vinaphone-ly-thu-thao"],
+    ["VNPT / VinaPhone","VNPT Lê Thanh Thảo","https://vnpt-le-thanh-thao-sable.vercel.app/","","vnpt-le-thanh-thao"],
+    ["VNPT / VinaPhone","VNPT Minh Quân — kỹ thuật","https://vnpt-minh-quan.vercel.app/","","vnpt-minh-quan"],
+    ["VNPT / VinaPhone","VNPT Minh Khang (demo)","https://vnpt-vinaphone-minh-khang.vercel.app/","","vnpt-vinaphone-minh-khang"],
+    ["Viettel","Viettel Hoàng Nam — doanh nghiệp","https://viettel-hoang-nam.vercel.app/","","viettel-hoang-nam"],
+    ["Viettel","Viettel Nguyễn Ngọc Thảo","https://viettel-ngoc-thao.vercel.app/","","viettel-ngoc-thao"],
+    ["Viettel","Viettel Đức Huy","https://viettel-duc-huy.vercel.app/","","viettel-duc-huy"],
+    ["FPT","FPT Trần Phương Nam","https://fpt-phuong-nam.vercel.app/","","fpt-phuong-nam"],
+    ["FPT","FPT Nguyễn Thanh Nhã","https://fpt-thanh-nha.vercel.app/","","fpt-thanh-nha"],
+    ["Bảo hiểm","Bảo Minh Thu Hằng","https://bao-minh-thu-hang.vercel.app/","","bao-minh-thu-hang"],
+    ["Bảo hiểm","Bảo Việt Thu Thảo","https://bao-viet-thu-thao-seven.vercel.app/","","bao-viet-thu-thao"],
+    ["Bảo hiểm","Bảo hiểm Bưu điện PTI Thanh Thảo","https://bao-hiem-buu-dien-thanh-thao.vercel.app/","","bao-hiem-buu-dien-thanh-thao"],
+    ["Bảo hiểm","Bảo hiểm Xăng dầu PJICO Linh Thảo","https://bao-hiem-xang-dau-linh-thao.vercel.app/","","bao-hiem-xang-dau-linh-thao"],
+    ["Bán hàng / Khác","Thú Cưng Duy Thông (web)","https://thu-cung-duy-thong.vercel.app/","","thu-cung-duy-thong"],
+    ["Bán hàng / Khác","App Thú Cưng Duy Thông","https://app-duy-thong.vercel.app/","","app-duy-thong"],
+    ["Bán hàng / Khác","Mâm Cơm Ngày Tết","https://mam-com-ngay-tet.vercel.app/","","mam-com-ngay-tet"],
+    ["Bán hàng / Khác","Đọc sách cùng Hạnh","https://doc-sach-cung-hanh.vercel.app/","","doc-sach-cung-hanh"],
+    ["Bán hàng / Khác","Góc An Lạc Diệu Hạnh","https://goc-an-lac-dieu-hanh.vercel.app/","","goc-an-lac-dieu-hanh"],
+    ["Bán hàng / Khác","Thế Giới Tuổi Thơ","https://the-gioi-tuoi-tho-nine.vercel.app/","","the-gioi-tuoi-tho"]
+  ];
+  var pages = RAW.map(function(r,i){
+    return { id:i+1, group:r[0], name:r[1], link:r[2],
+             github:r[4] ? "https://github.com/thaitvh2052/"+r[4] : "",
+             phone:r[3]||DEMO_PHONE, pass:DEFAULT_PASS, limited:false, expiry:"" };
+  });
+  var nextId = pages.length + 1;
+
+  var sheet = "";            /* "" = tất cả, còn lại là tên lĩnh vực */
+  var sortKey = "", sortDir = 1;
+  var showPass = false;   /* cột Password mặc định che, bấm Hiện mật khẩu mới xem */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var tbody = $("tbody"), statsEl = $("stats"), emptyEl = $("empty");
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function digits(s){ return String(s||"").replace(/\D/g,""); }
+  function validPhone(s){ return /^0(3|5|7|8|9)\d{8}$/.test(digits(s)); }
+  function fmtPhone(s){
+    var d = digits(s).slice(0,10);
+    if(d.length<=4) return d;
+    if(d.length<=7) return d.slice(0,4)+" "+d.slice(4);
+    return d.slice(0,4)+" "+d.slice(4,7)+" "+d.slice(7);
+  }
+  function pad(n){ return (n<10?"0":"")+n; }
+  function toLocalInput(d){
+    return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+
+           "T"+pad(d.getHours())+":"+pad(d.getMinutes());
+  }
+  function fmtDT(v){
+    if(!v) return "";
+    var d = new Date(v); if(isNaN(d)) return "";
+    return pad(d.getHours())+":"+pad(d.getMinutes())+" "+
+           pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();
+  }
+  function defaultExpiry(){
+    var d = new Date(); d.setDate(d.getDate()+365); d.setHours(23,59,0,0);
+    return toLocalInput(d);
+  }
+
+  /* Trạng thái: free | nodate | ok | soon | expired */
+  function statusOf(p){
+    if(!p.limited) return "free";
+    if(!p.expiry) return "nodate";
+    var ms = new Date(p.expiry).getTime() - Date.now();
+    if(isNaN(ms)) return "nodate";
+    if(ms <= 0) return "expired";
+    if(ms <= 7*864e5) return "soon";
+    return "ok";
+  }
+  var CHIP = {
+    free:["free","Miễn phí mãi mãi"], ok:["ok","Còn hạn"],
+    soon:["soon","Sắp hết hạn"], expired:["expired","Đã hết hạn"],
+    nodate:["nodate","Chưa đặt ngày"]
+  };
+  function statusLabel(p){
+    return {free:"Miễn phí mãi mãi",ok:"Có hạn — còn hạn",soon:"Sắp hết hạn",
+            expired:"Đã hết hạn",nodate:"Đã check, chưa đặt ngày"}[statusOf(p)];
+  }
+  function remainText(p){
+    var st = statusOf(p);
+    if(st==="free") return "Dùng hoài, không tính hạn";
+    if(st==="nodate") return "Chọn ngày giờ hết hạn ở cột I";
+    var ms = new Date(p.expiry).getTime() - Date.now(), when = fmtDT(p.expiry);
+    if(st==="expired"){
+      var ago = Math.floor(-ms/864e5);
+      return "Hết hạn <b>"+when+"</b>"+(ago>0?" · cách đây "+ago+" ngày":"");
+    }
+    var days = Math.floor(ms/864e5), hours = Math.floor(ms%864e5/36e5);
+    var left = days>0 ? "còn <b>"+days+" ngày</b>" : "còn <b>"+Math.max(hours,0)+" giờ</b>";
+    return "Tới <b>"+when+"</b> · "+left;
+  }
+  function statusHtml(p){
+    var chip = CHIP[statusOf(p)];
+    return '<span class="chip '+chip[0]+'">'+chip[1]+'</span>'+
+           '<span class="remain">'+remainText(p)+'</span>';
+  }
+
+  function renderStats(){
+    var c = {free:0,ok:0,soon:0,expired:0,nodate:0};
+    pages.forEach(function(p){ c[statusOf(p)]++; });
+    function stat(n,t){ return '<div class="stat"><div class="n">'+n+
+      '</div><div class="t">'+t+'</div></div>'; }
+    statsEl.innerHTML = stat(pages.length,"Tổng số trang") +
+      stat(c.free,"Miễn phí mãi mãi") +
+      stat(c.ok+c.soon+c.nodate,"Đang tính hạn") +
+      stat(c.expired,"Đã hết hạn");
+  }
+
+  function groupNames(){
+    var seen = {}, out = [];
+    pages.forEach(function(p){ if(!seen[p.group]){ seen[p.group]=1; out.push(p.group); } });
+    return out;
+  }
+  function renderTabs(){
+    var tabs = [{key:"",label:"Tất cả",count:pages.length}];
+    groupNames().forEach(function(g){
+      tabs.push({key:g,label:g,
+        count:pages.filter(function(p){ return p.group===g; }).length});
+    });
+    $("sheetTabs").innerHTML = tabs.map(function(t){
+      return '<button type="button" class="sheet-tab'+(sheet===t.key?" active":"")+
+        '" data-sheet="'+esc(t.key)+'">'+esc(t.label)+
+        '<span class="cnt">'+t.count+'</span></button>';
+    }).join("");
+    $("groupList").innerHTML = groupNames().map(function(g){
+      return '<option value="'+esc(g)+'">';
+    }).join("");
+  }
+
+  function rowHtml(p, stt, groupStart){
+    var st = statusOf(p);
+    var phoneBad = p.phone && !validPhone(p.phone);
+    var cls = (st==="expired"?"expired":st==="soon"?"soon":"") +
+              (groupStart?" group-start":"");
+    return '<tr class="'+cls+'" data-id="'+p.id+'">'+
+      '<td class="c-stt" data-label="STT">'+stt+'</td>'+
+      '<td class="c-group" data-label="Lĩnh vực"><textarea data-f="group" rows="2" '+
+        'aria-label="Lĩnh vực của '+esc(p.name)+'">'+esc(p.group)+'</textarea></td>'+
+      '<td class="c-name" data-label="Tên trang"><textarea data-f="name" rows="2" '+
+        'aria-label="Tên trang">'+esc(p.name)+'</textarea></td>'+
+      '<td class="c-link" data-label="Link trang"><textarea data-f="link" rows="2" '+
+        'inputmode="url" placeholder="https://…vercel.app/" title="'+esc(p.link)+
+        '" aria-label="Link của '+esc(p.name)+'">'+esc(p.link)+'</textarea></td>'+
+      '<td class="c-github" data-label="Link GitHub"><textarea data-f="github" rows="2" '+
+        'inputmode="url" placeholder="https://github.com/thaitvh2052/…" title="'+esc(p.github)+
+        '" aria-label="Link GitHub của '+esc(p.name)+'">'+esc(p.github)+'</textarea></td>'+
+      '<td class="c-phone" data-label="User — số điện thoại"><input type="tel" data-f="phone" '+
+        'inputmode="tel" class="'+(phoneBad?"bad":"")+'" value="'+esc(p.phone)+
+        '" title="'+(phoneBad?"Số chưa đúng dạng di động Việt Nam (10 số)":"User đăng nhập")+
+        '" aria-label="Số điện thoại của '+esc(p.name)+'"></td>'+
+      '<td class="c-pass" data-label="Password"><input type="'+(showPass?"text":"password")+
+        '" data-f="pass" value="'+esc(p.pass)+'" aria-label="Password của '+esc(p.name)+'"></td>'+
+      '<td class="c-check" data-label="Check tính hạn">'+
+        '<input type="checkbox" data-f="limited"'+(p.limited?" checked":"")+
+        ' aria-label="Check để tính hạn cho '+esc(p.name)+'">'+
+        '<span class="check-text">'+(p.limited?"Đang tính hạn":"Không check = miễn phí mãi mãi")+
+        '</span></td>'+
+      '<td class="c-expiry" data-label="Ngày giờ hết hạn">'+
+        (p.limited
+          ? '<input type="datetime-local" data-f="expiry" value="'+esc(p.expiry)+
+            '" aria-label="Ngày giờ hết hạn của '+esc(p.name)+'">'+
+            '<div class="quick">'+
+              '<button type="button" data-add="30">+30 ngày</button>'+
+              '<button type="button" data-add="90">+90 ngày</button>'+
+              '<button type="button" data-add="365">+1 năm</button>'+
+            '</div>'
+          : '<div class="free-note">— miễn phí mãi mãi —</div>')+
+      '</td>'+
+      '<td class="c-status" data-label="Trạng thái">'+statusHtml(p)+'</td>'+
+      '<td class="c-act" data-label="Thao tác"><div class="act-row">'+
+        (p.link ? '<a class="mini" href="'+esc(p.link)+'" target="_blank" rel="noopener" '+
+                  'title="Mở trang">Mở</a>' : '')+
+        (p.github ? '<a class="mini" href="'+esc(p.github)+'" target="_blank" rel="noopener" '+
+                  'title="Mở kho GitHub của trang">GitHub</a>' : '')+
+        '<button type="button" class="mini" data-act="copy" title="Chép link trang">Chép</button>'+
+        '<button type="button" class="mini danger" data-act="del" title="Xóa dòng này">Xóa</button>'+
+      '</div></td>'+
+    '</tr>';
+  }
+
+  function shownPages(){
+    var qText = $("q").value.trim().toLowerCase();
+    var s = $("filterStatus").value;
+    var shown = pages.filter(function(p){
+      if(sheet && p.group!==sheet) return false;
+      if(s && statusOf(p)!==s) return false;
+      if(qText){
+        var hay = (p.name+" "+p.link+" "+p.github+" "+p.group+" "+p.pass).toLowerCase();
+        if(hay.indexOf(qText)===-1 &&
+           digits(p.phone).indexOf(digits(qText))===-1) return false;
+      }
+      return true;
+    });
+    if(sortKey){
+      var order = {expired:0,soon:1,nodate:2,ok:3,free:4};
+      shown = shown.slice().sort(function(a,b){
+        var r = 0;
+        if(sortKey==="name") r = a.name.localeCompare(b.name,"vi");
+        else if(sortKey==="expiry"){
+          var ta = a.limited&&a.expiry ? new Date(a.expiry).getTime() : Infinity;
+          var tb = b.limited&&b.expiry ? new Date(b.expiry).getTime() : Infinity;
+          r = ta-tb;
+        }
+        else if(sortKey==="status") r = order[statusOf(a)]-order[statusOf(b)];
+        return r*sortDir;
+      });
+    }
+    return shown;
+  }
+
+  function render(focusSpec){
+    var shown = shownPages(), html = "", prevGroup = null;
+    shown.forEach(function(p,i){
+      html += rowHtml(p, i+1, !sortKey && prevGroup!==null && p.group!==prevGroup);
+      prevGroup = p.group;
+    });
+    tbody.innerHTML = html;
+    emptyEl.hidden = shown.length>0;
+    renderStats();
+    renderTabs();
+    document.querySelectorAll("th.sortable").forEach(function(th){
+      th.querySelector(".arrow").textContent =
+        sortKey===th.dataset.sort ? (sortDir>0?"▲":"▼") : "";
+    });
+    if(focusSpec){
+      var inp = tbody.querySelector('tr[data-id="'+focusSpec.id+'"] [data-f="'+focusSpec.field+'"]');
+      if(inp){
+        inp.focus();
+        if(focusSpec.select && inp.select) inp.select();
+        if(inp.scrollIntoView) inp.scrollIntoView({block:"nearest"});
+      }
+    }
+  }
+
+  function byId(id){
+    for(var i=0;i<pages.length;i++) if(pages[i].id===id) return pages[i];
+    return null;
+  }
+  var toastTimer;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+  }
+  function copyText(text, done){
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = text;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+
+  /* ===== Thanh công thức: hiện địa chỉ ô đang chọn như Excel ===== */
+  var COLS = ["A","B","C","D","E","F","G","H","I","J","K"];
+  function updateFormula(el){
+    var td = el.closest("td"), tr = el.closest("tr");
+    if(!td || !tr) return;
+    var col = Array.prototype.indexOf.call(tr.children, td);
+    var rowNum = Array.prototype.indexOf.call(tbody.children, tr) + 2;
+    $("cellAddr").textContent = (COLS[col]||"") + rowNum;
+    var v = "";
+    if(el.type==="checkbox") v = el.checked ? "TRUE — đang tính hạn" : "FALSE — miễn phí mãi mãi";
+    else if(el.type==="datetime-local") v = el.value ? fmtDT(el.value) : "";
+    else v = el.value || "";
+    $("cellVal").textContent = v;
+  }
+  tbody.addEventListener("focusin", function(e){
+    if(e.target.matches("input,textarea")) updateFormula(e.target);
+  });
+  /* Enter trong ô chữ = chốt ô như Excel, không xuống dòng trong ô */
+  tbody.addEventListener("keydown", function(e){
+    if(e.key==="Enter" && e.target.matches("textarea")){
+      e.preventDefault();
+      e.target.blur();
+    }
+  });
+
+  /* ===== Sửa trực tiếp trong ô ===== */
+  tbody.addEventListener("input", function(e){
+    var tr = e.target.closest("tr"); if(!tr) return;
+    var p = byId(+tr.dataset.id); if(!p) return;
+    var f = e.target.dataset.f; if(!f) return;
+    if(f==="phone"){
+      p.phone = fmtPhone(e.target.value);
+      e.target.value = p.phone;
+      e.target.classList.toggle("bad", !!p.phone && !validPhone(p.phone));
+    }
+    else if(f==="expiry"){
+      p.expiry = e.target.value;
+      var cell = tr.querySelector(".c-status");
+      if(cell) cell.innerHTML = statusHtml(p);
+      tr.classList.toggle("expired", statusOf(p)==="expired");
+      tr.classList.toggle("soon", statusOf(p)==="soon");
+      renderStats();
+    }
+    else { p[f] = e.target.value; }
+    updateFormula(e.target);
+  });
+  tbody.addEventListener("change", function(e){
+    var tr = e.target.closest("tr"); if(!tr) return;
+    var p = byId(+tr.dataset.id); if(!p) return;
+    var f = e.target.dataset.f;
+    if(f==="limited"){
+      p.limited = e.target.checked;
+      if(p.limited && !p.expiry) p.expiry = defaultExpiry();
+      render({id:p.id, field:"limited"});
+      toast(p.limited
+        ? "Đã check tính hạn: "+p.name+" — hết hạn "+fmtDT(p.expiry)
+        : p.name+": miễn phí mãi mãi");
+    }
+    else if(f==="expiry"){
+      toast(p.name+" — hết hạn "+fmtDT(p.expiry));
+    }
+    else if(f==="phone" && p.phone && !validPhone(p.phone)){
+      toast("Số của "+p.name+" chưa đúng dạng di động Việt Nam (10 số, đầu 03/05/07/08/09)");
+    }
+    else if(f==="group" || f==="link" || f==="github"){
+      if(f==="link" && p.link && !/^https?:\/\//i.test(p.link)) p.link = "https://"+p.link;
+      if(f==="github" && p.github && !/^https?:\/\//i.test(p.github)) p.github = "https://"+p.github;
+      render();
+    }
+  });
+  tbody.addEventListener("click", function(e){
+    var tr = e.target.closest("tr"); if(!tr) return;
+    var p = byId(+tr.dataset.id); if(!p) return;
+    var add = e.target.dataset.add;
+    if(add){
+      var base = p.expiry ? new Date(p.expiry) : new Date();
+      if(isNaN(base) || base.getTime() < Date.now()) base = new Date();
+      base.setDate(base.getDate() + (+add));
+      if(!p.expiry) base.setHours(23,59,0,0);
+      p.expiry = toLocalInput(base);
+      render({id:p.id, field:"expiry"});
+      toast(p.name+" — hết hạn "+fmtDT(p.expiry));
+      return;
+    }
+    var act = e.target.dataset.act; if(!act) return;
+    if(act==="copy"){
+      if(!p.link){ toast(p.name+" chưa có link để chép"); return; }
+      copyText(p.link, function(){ toast("Đã chép link "+p.name); });
+    }
+    else if(act==="del"){
+      if(e.target.classList.contains("armed")){
+        pages = pages.filter(function(x){ return x.id!==p.id; });
+        render();
+        toast("Đã xóa dòng "+p.name);
+      } else {
+        e.target.classList.add("armed");
+        e.target.textContent = "Chắc xóa?";
+        setTimeout(function(){
+          if(e.target.isConnected){
+            e.target.classList.remove("armed");
+            e.target.textContent = "Xóa";
+          }
+        }, 3000);
+      }
+    }
+  });
+
+  /* ===== Sắp xếp khi bấm tiêu đề cột ===== */
+  document.querySelectorAll("th.sortable").forEach(function(th){
+    th.addEventListener("click", function(){
+      if(sortKey===th.dataset.sort) sortDir = -sortDir;
+      else { sortKey = th.dataset.sort; sortDir = 1; }
+      render();
+    });
+  });
+
+  /* ===== Sheet tabs theo lĩnh vực ===== */
+  $("sheetTabs").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-sheet]"); if(!btn) return;
+    sheet = btn.dataset.sheet;
+    render();
+  });
+
+  /* ===== Ribbon ===== */
+  $("q").addEventListener("input", function(){ render(); });
+  $("filterStatus").addEventListener("change", function(){ render(); });
+  $("addRow").addEventListener("click", function(){
+    var p = { id:nextId++, group:sheet||"Khác", name:"Trang mới", link:"", github:"",
+              phone:DEMO_PHONE, pass:DEFAULT_PASS, limited:false, expiry:"" };
+    pages.push(p);
+    $("q").value = ""; $("filterStatus").value = "";
+    render({id:p.id, field:"name", select:true});
+    toast("Đã thêm một dòng mới — mật khẩu mặc định "+DEFAULT_PASS+", anh sửa tên trang và link ngay trong ô");
+  });
+  $("checkAll").addEventListener("click", function(){
+    pages.forEach(function(p){
+      p.limited = true;
+      if(!p.expiry) p.expiry = defaultExpiry();
+    });
+    render();
+    toast("Đã check tính hạn tất cả "+pages.length+" trang (mặc định 1 năm, anh chỉnh từng dòng được)");
+  });
+  $("uncheckAll").addEventListener("click", function(){
+    pages.forEach(function(p){ p.limited = false; });
+    render();
+    toast("Đã bỏ check tất cả — mọi trang miễn phí mãi mãi");
+  });
+  $("togglePass").addEventListener("click", function(){
+    showPass = !showPass;
+    this.textContent = showPass ? "Ẩn mật khẩu" : "Hiện mật khẩu";
+    this.setAttribute("aria-pressed", showPass ? "true" : "false");
+    render();
+  });
+
+  function download(name, content, type){
+    var blob = new Blob([content], {type:type});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+  $("exportCsv").addEventListener("click", function(){
+    var head = ["STT","Lĩnh vực","Tên trang","Link trang","Link GitHub","User (số điện thoại)",
+                "Mật khẩu","Check tính hạn","Ngày giờ hết hạn","Trạng thái"];
+    var lines = [head.join(";")];
+    pages.forEach(function(p,i){
+      lines.push([i+1,p.group,p.name,p.link,p.github,digits(p.phone),p.pass,
+        p.limited?"Có":"Không", p.limited?fmtDT(p.expiry):"", statusLabel(p)]
+        .map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(";"));
+    });
+    download("quan-ly-tai-khoan.csv", "﻿"+lines.join("\r\n"),
+             "text/csv;charset=utf-8");
+    toast("Đã tải file Excel (CSV) — mở bằng Excel là đọc được");
+  });
+  $("exportJson").addEventListener("click", function(){
+    var data = {
+      xuat_luc: new Date().toISOString(),
+      mat_khau_mac_dinh: DEFAULT_PASS,
+      ghi_chu: "Check tính hạn = true thì khóa trang sau ngày giờ hết hạn; "+
+               "false = miễn phí mãi mãi. User là số điện thoại.",
+      trang: pages.map(function(p){
+        return { linh_vuc:p.group, ten_trang:p.name, link:p.link, link_github:p.github,
+          user_so_dien_thoai:digits(p.phone), mat_khau:p.pass,
+          check_tinh_han:p.limited,
+          ngay_gio_het_han: p.limited && p.expiry
+            ? new Date(p.expiry).toISOString() : null,
+          trang_thai: statusLabel(p) };
+      })
+    };
+    download("cau-hinh-tai-khoan.json", JSON.stringify(data,null,2),
+             "application/json;charset=utf-8");
+    toast("Đã tải file cấu hình — gửi file này lại để em gắn vào từng trang");
+  });
+
+  /* ===== Khung đăng nhập / đổi mật khẩu xem thử ===== */
+  var overlay = $("overlay");
+  function showPane(which){
+    $("paneLogin").hidden  = which!=="login";
+    $("paneChange").hidden = which!=="change";
+    $("paneAdmin").hidden  = which!=="admin";
+    $("tabLogin").classList.toggle("active", which==="login"||which==="change");
+    $("tabAdmin").classList.toggle("active", which==="admin");
+    $("loginMsg").className = "login-msg";
+  }
+  function msg(kind, html){
+    var m = $("loginMsg");
+    m.className = "login-msg show "+kind;
+    m.innerHTML = html;
+  }
+  $("openLogin").addEventListener("click", function(){
+    overlay.classList.add("open"); showPane("login");
+  });
+  $("closeLogin").addEventListener("click", function(){
+    overlay.classList.remove("open");
+  });
+  overlay.addEventListener("click", function(e){
+    if(e.target===overlay) overlay.classList.remove("open");
+  });
+  $("tabLogin").addEventListener("click", function(){ showPane("login"); });
+  $("tabAdmin").addEventListener("click", function(){ showPane("admin"); });
+  $("goAdmin").addEventListener("click", function(){
+    overlay.classList.remove("open");
+  });
+  $("showChange").addEventListener("click", function(){
+    $("chgPhone").value = $("loginPhone").value; showPane("change");
+  });
+  $("backLogin").addEventListener("click", function(){ showPane("login"); });
+  document.querySelectorAll("[data-eye]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var inp = $(b.dataset.eye);
+      inp.type = inp.type==="password" ? "text" : "password";
+      b.textContent = inp.type==="password" ? "Hiện" : "Ẩn";
+    });
+  });
+  ["loginPhone","chgPhone"].forEach(function(id){
+    $(id).addEventListener("input", function(e){
+      e.target.value = fmtPhone(e.target.value);
+    });
+  });
+  function findByPhone(phone){
+    var d = digits(phone);
+    return pages.filter(function(p){ return d && digits(p.phone)===d; });
+  }
+  function pageLine(p){
+    var st = statusOf(p), note;
+    if(st==="expired") note = "đã hết hạn lúc <b>"+fmtDT(p.expiry)+"</b>";
+    else if(st==="free") note = "miễn phí mãi mãi";
+    else note = "còn hạn tới <b>"+fmtDT(p.expiry)+"</b>";
+    return "<b>"+esc(p.name)+"</b> — "+note+
+      (p.link ? ' · <a href="'+esc(p.link)+'" target="_blank" rel="noopener">Mở trang →</a>' : "");
+  }
+  $("doLogin").addEventListener("click", function(){
+    var phone = $("loginPhone").value, pass = $("loginPass").value;
+    if(!validPhone(phone)){
+      msg("err","Số điện thoại chưa đúng dạng di động Việt Nam (10 số)."); return;
+    }
+    var hits = findByPhone(phone);
+    if(!hits.length){
+      msg("err","Số <b>"+esc(fmtPhone(phone))+
+        "</b> chưa được gắn với trang nào trong bảng quản lý."); return;
+    }
+    var matched = hits.filter(function(p){ return p.pass===pass; });
+    if(!matched.length){
+      msg("err","Mật khẩu chưa đúng. Chưa đổi lần nào thì mật khẩu mặc định là <b>"+
+        DEFAULT_PASS+"</b>.");
+      return;
+    }
+    var anyAlive = matched.some(function(p){ return statusOf(p)!=="expired"; });
+    if(matched.length===1){
+      msg(anyAlive ? (statusOf(matched[0])==="soon" ? "warn" : "ok") : "err",
+          "Đăng nhập đúng. "+pageLine(matched[0])+".");
+    } else {
+      msg(anyAlive ? "ok" : "err",
+        "Đăng nhập đúng. Số này đang gắn với <b>"+matched.length+" trang</b>:"+
+        "<ul>"+matched.map(function(p){
+          return "<li>"+pageLine(p)+"</li>";
+        }).join("")+"</ul>");
+    }
+  });
+  $("doChange").addEventListener("click", function(){
+    var phone = $("chgPhone").value, oldP = $("chgOld").value,
+        newP = $("chgNew").value, newP2 = $("chgNew2").value;
+    if(!validPhone(phone)){
+      msg("err","Số điện thoại chưa đúng dạng di động Việt Nam (10 số)."); return;
+    }
+    var hits = findByPhone(phone);
+    if(!hits.length){
+      msg("err","Số <b>"+esc(fmtPhone(phone))+"</b> chưa được gắn với trang nào.");
+      return;
+    }
+    var matched = hits.filter(function(p){ return p.pass===oldP; });
+    if(!matched.length){
+      msg("err","Mật khẩu hiện tại chưa đúng nên chưa đổi được. "+
+        "Chưa đổi lần nào thì mật khẩu mặc định là <b>"+DEFAULT_PASS+"</b>.");
+      return;
+    }
+    if(newP.length<6){ msg("err","Mật khẩu mới cần ít nhất 6 ký tự."); return; }
+    if(newP!==newP2){
+      msg("err","Hai lần nhập mật khẩu mới chưa giống nhau."); return;
+    }
+    matched.forEach(function(p){ p.pass = newP; });
+    render();
+    showPane("login");
+    $("loginPhone").value = fmtPhone(phone);
+    $("loginPass").value = "";
+    msg("ok","Đã đặt lại mật khẩu cho <b>"+matched.length+" trang</b> dùng số "+
+      esc(fmtPhone(phone))+". Anh đăng nhập bằng mật khẩu mới nhé.");
+  });
+
+  render();
+  /* Cập nhật số đếm mỗi phút khi trang đang mở */
+  setInterval(renderStats, 60000);
+})();
+</script>
+</body>
+</html>
